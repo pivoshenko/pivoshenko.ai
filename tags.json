@@ -333,6 +333,10 @@
     ],
     "grafana": [
       "observability"
+    ],
+    "linear": [
+      "linear",
+      "pm"
     ]
   }
 }
