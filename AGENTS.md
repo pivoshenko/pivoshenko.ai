@@ -20,9 +20,9 @@ The content is the product. The site is a viewer for it, and it is not in this r
 
 ## Commands
 
-`just --list` for the full set, `just check` (lint, then test) is the pre-PR gate and reproduces CI; the table is in `CONTRIBUTING.md`. Two recipes need a note:
+`just --list` for the full set, `just check` (lint, audit, then test) is the pre-PR gate and reproduces CI; the table is in `CONTRIBUTING.md`. Two recipes need a note:
 
-- `just test` is a no-op only while the `.no-tests` sentinel at the repository root exists; delete the sentinel when tests are added and the recipe fails loudly until a real command replaces it
+- `just test` is a no-op; replace its `echo` with a real command when tests are added
 - `just lint` is the aggregate of the three content linters: `lint-skills`, `lint-mcps` and `lint-instructions`
 
 ## Content Architecture

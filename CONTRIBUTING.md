@@ -70,9 +70,14 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just lint-skills` | Validates every `SKILL.md` in `skills/` |
 | `just lint-mcps` | Validates every server definition in `mcps/` against `kasetto.yaml` |
 | `just lint-instructions` | Validates every rule in `instructions/` |
-| `just audit` | No-op: the linters are stdlib-only, so there are no third-party dependencies to check |
-| `just test` | Skips while the `.no-tests` sentinel file is present; without it the recipe fails, prompting you to add tests |
-| `just check` | Runs `lint`, then `test` in sequence |
+| `just audit` | Runs `audit-workflows`; the Python side is a no-op because the linters are stdlib-only, so there are no third-party dependencies to check |
+| `just audit-workflows` | Audits `.github/workflows` with `zizmor` |
+| `just test` | No-op, the repository has no tests yet |
+| `just check` | Runs `lint`, `audit`, then `test` in sequence |
+| `just install` | Installs everything `kasetto.yaml` declares with `kst sync` |
+| `just update` | Re-resolves every source in `kasetto.yaml` to its latest version with `kst sync -u` |
+| `just format` | No-op, there is no formatter |
+| `just refresh` | Runs `install`, `update`, `format`, then `check` |
 
 1. Fork the repository and clone your fork locally
 2. Create a branch following the naming pattern below
@@ -106,7 +111,7 @@ Workflows live in `.github/workflows`:
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-24.04-arm` using `just` and Python 3.14; lints the catalog, runs `just audit` as a step right after linting, then runs tests; there is no separate audit job |
+| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-24.04-arm` using `just` and Python 3.14; lints the catalog, then runs tests. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, which is the CI counterpart of `just audit-workflows` |
 | Deploy | Push to `main` touching `skills/`, `mcps/`, `instructions/`, `kasetto.yaml` or `tags.json`, `workflow_dispatch` | Rebuilds `ai.pivoshenko.dev` |
 
 CI must be green before a pull request is merged.
