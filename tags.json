@@ -337,6 +337,10 @@
     "linear": [
       "linear",
       "pm"
+    ],
+    "superlogical": [
+      "rex",
+      "docs"
     ]
   }
 }
