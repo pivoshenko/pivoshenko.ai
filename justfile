@@ -5,7 +5,7 @@ audit: audit-workflows
     @echo "no Python dependencies"
 
 audit-workflows:
-    zizmor .github/workflows
+    zizmor .
 
 check: lint audit test
 
