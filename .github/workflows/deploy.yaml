@@ -11,12 +11,14 @@ on:
       - "tags.json"
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   deploy:
     runs-on: ubuntu-24.04-arm
+    permissions: {}
     steps:
       - name: Rebuild ai.pivoshenko.dev
-        run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}" > /dev/null
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$VERCEL_DEPLOY_HOOK" > /dev/null
