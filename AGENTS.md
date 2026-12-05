@@ -22,17 +22,16 @@ The content is the product. The site is a viewer for it, and it is not in this r
 
 `just --list` for the full set, `just check` (lint, audit, then test) is the pre-PR gate and reproduces CI; the table is in `CONTRIBUTING.md`. Two recipes need a note:
 
-- `just test` is a no-op; replace its `echo` with a real command when tests are added
-- `just lint` is the aggregate of the three content linters: `lint-skills`, `lint-mcps` and `lint-instructions`
+- `just lint` runs the three content linters in `scripts/`: `lint_skills.py`, `lint_mcps.py` and `lint_instructions.py`
 
 ## Content Architecture
 
 ### Skills
 
-One directory per skill under `skills/`, each with a `SKILL.md` and optional `references/`, `scripts/`, `assets/`, `preview/` subdirectories. `SKILL.md` holds instructions only - any artifact an agent copies out or matches its output against (body template, report format, worker brief, task shape) belongs in `references/` and is linked by relative path, because `SKILL.md` loads in full on every trigger while a reference is read only when its step runs. The rule is in `CONTRIBUTING.md`. The `SKILL.md` frontmatter is the contract the site and Kasetto both read, enforced by `just lint-skills` - copy its shape from an existing skill:
+One directory per skill under `skills/`, each with a `SKILL.md` and optional `references/`, `scripts/`, `assets/`, `preview/` subdirectories. `SKILL.md` holds instructions only - any artifact an agent copies out or matches its output against (body template, report format, worker brief, task shape) belongs in `references/` and is linked by relative path, because `SKILL.md` loads in full on every trigger while a reference is read only when its step runs. The rule is in `CONTRIBUTING.md`. The `SKILL.md` frontmatter is the contract the site and Kasetto both read, enforced by `scripts/lint_skills.py` (part of `just lint`) - copy its shape from an existing skill:
 
 - `description` is a routing document, not a summary - it must enumerate the literal phrases that should trigger the skill, and name the boundary against any neighbouring skill it could be confused with
-- `tags` drives the site's filter UI; local skills use frontmatter tags, external ones fall back to the `skills` (per slug) and `sources` (per repository) tables in `tags.json`, and local MCPs take theirs from its `mcps` table. The site reads `tags.json` at build, and `just lint-skills` warns when an external skill named in `kasetto.yaml` matches neither table - it would otherwise render as a card with no chips and be unreachable by any filter
+- `tags` drives the site's filter UI; local skills use frontmatter tags, external ones fall back to the `skills` (per slug) and `sources` (per repository) tables in `tags.json`, and local MCPs take theirs from its `mcps` table. The site reads `tags.json` at build, and `just lint` warns when an external skill named in `kasetto.yaml` matches neither table - it would otherwise render as a card with no chips and be unreachable by any filter
 - `updated_at` is the site's primary sort key, newest first
 
 Body style across existing skills is terse and imperative: an `## Flow` of numbered steps, `->` for consequence, bolded section refs, and a `Why -> ...` clause attached to any rule whose reason is non-obvious. Match it rather than writing prose.

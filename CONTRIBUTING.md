@@ -66,19 +66,12 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 
 | Command | What it does |
 | --- | --- |
-| `just lint` | Runs the three content linters |
-| `just lint-skills` | Validates every `SKILL.md` in `skills/` |
-| `just lint-mcps` | Validates every server definition in `mcps/` against `kasetto.yaml` |
-| `just lint-instructions` | Validates every rule in `instructions/` |
-| `just audit` | Runs `audit-leaks` and `audit-workflows`; the Python side is a no-op because the linters are stdlib-only, so there are no third-party dependencies to check |
+| `just lint` | Runs the three content linters: every `SKILL.md` in `skills/`, every server definition in `mcps/` against `kasetto.yaml`, and every rule in `instructions/` |
+| `just audit` | Runs `audit-leaks` and `audit-workflows`; the linters are stdlib-only, so there are no third-party dependencies to check |
 | `just audit-leaks` | Scans the git history for leaked secrets with betterleaks; known false positives are listed in `.betterleaksignore`, new ones take an inline `betterleaks:allow` comment |
 | `just audit-workflows` | Audits `.github/workflows` with `zizmor` |
-| `just test` | No-op, the repository has no tests yet |
-| `just check` | Runs `lint`, `audit`, then `test` in sequence |
-| `just install` | Installs everything `kasetto.yaml` declares with `kst sync` |
-| `just update` | Re-resolves every source in `kasetto.yaml` to its latest version with `kst sync -u` |
-| `just format` | No-op, there is no formatter |
-| `just refresh` | Runs `install`, `update`, `format`, then `check` |
+| `just check` | Runs `lint`, then `audit` |
+| `just refresh` | Runs `check` |
 
 1. Fork the repository and clone your fork locally
 2. Create a branch following the naming pattern below

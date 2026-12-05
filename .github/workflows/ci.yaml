@@ -34,9 +34,6 @@ jobs:
       - name: Run linters
         run: just lint
 
-      - name: Run tests
-        run: just test
-
   ci-leaks:
     runs-on: ubuntu-24.04-arm
     permissions:
