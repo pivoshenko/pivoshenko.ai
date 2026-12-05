@@ -70,7 +70,8 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just lint-skills` | Validates every `SKILL.md` in `skills/` |
 | `just lint-mcps` | Validates every server definition in `mcps/` against `kasetto.yaml` |
 | `just lint-instructions` | Validates every rule in `instructions/` |
-| `just audit` | Runs `audit-workflows`; the Python side is a no-op because the linters are stdlib-only, so there are no third-party dependencies to check |
+| `just audit` | Runs `audit-leaks` and `audit-workflows`; the Python side is a no-op because the linters are stdlib-only, so there are no third-party dependencies to check |
+| `just audit-leaks` | Scans the git history for leaked secrets with betterleaks; known false positives are listed in `.betterleaksignore`, new ones take an inline `betterleaks:allow` comment |
 | `just audit-workflows` | Audits `.github/workflows` with `zizmor` |
 | `just test` | No-op, the repository has no tests yet |
 | `just check` | Runs `lint`, `audit`, then `test` in sequence |
@@ -111,7 +112,7 @@ Workflows live in `.github/workflows`:
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-24.04-arm` using `just` and Python 3.14; lints the catalog, then runs tests. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, which is the CI counterpart of `just audit-workflows` |
+| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-24.04-arm` using `just` and Python 3.14; lints the catalog, then runs tests. `ci-leaks` runs on the same runner and scans the full git history for leaked secrets with betterleaks, the CI counterpart of `just audit-leaks`. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, which is the CI counterpart of `just audit-workflows` |
 | Deploy | Push to `main` touching `skills/`, `mcps/`, `instructions/`, `kasetto.yaml` or `tags.json`, `workflow_dispatch` | Rebuilds `ai.pivoshenko.dev` |
 
 CI must be green before a pull request is merged.
