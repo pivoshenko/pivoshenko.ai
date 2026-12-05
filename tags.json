@@ -235,16 +235,9 @@
       "terraform",
       "iac"
     ],
-    "architecture": [
-      "engineering"
-    ],
     "deploy-checklist": [
       "engineering",
       "deploy"
-    ],
-    "documentation": [
-      "engineering",
-      "docs"
     ],
     "incident-response": [
       "engineering"
@@ -257,9 +250,6 @@
       "engineering"
     ],
     "tech-debt": [
-      "engineering"
-    ],
-    "testing-strategy": [
       "engineering"
     ],
     "analyze": [

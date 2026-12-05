@@ -41,15 +41,6 @@ skills:
       - pydantic-ai-harness
       - pydantic
 
-  - source: https://github.com/anthropics/knowledge-work-plugins
-    sub-dir: engineering/skills
-    skills:
-      - architecture
-      - documentation
-      - system-design
-      - tech-debt
-      - testing-strategy
-
 mcps:
   - source: https://github.com/pivoshenko/pivoshenko.ai
     mcps:
