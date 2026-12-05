@@ -13,7 +13,7 @@ format:
     @echo "no need for format"
 
 install:
-    kst sync
+    @echo "no need for install"
 
 lint: lint-skills lint-mcps lint-instructions
 
@@ -32,5 +32,4 @@ test:
     @echo "no tests"
 
 update:
-    kst sync -u
-
+    @echo "no need for update"
