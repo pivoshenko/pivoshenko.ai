@@ -9,7 +9,7 @@ description: >-
   the policy; this is the mechanics. Full CLI references -> `hc --skill` and `herdr-app --skill` in
   the app. Requires HC_TERMINAL_ID (app) or HERDR_ENV=1 (TUI).
 tags: [herdr, agents]
-updated_at: 2026-11-17
+updated_at: 2026-12-05
 ---
 
 # Herdr Dispatch
@@ -40,7 +40,7 @@ Read your space once, then launch every worker back to back before waiting on an
 ```bash
 space=$(hc get "$HC_TERMINAL_ID" --json | jq -r '.labels["herdr.space"]')
 addr=$(hc run --bg --json --name "<name>" --cwd "<repo>" --label "herdr.space=$space" \
-  claude --model sonnet "<brief>" | jq -r .address)
+  claude --model opus --effort medium "<brief>" | jq -r .address)
 ```
 
 - **The `herdr.space` label is the visibility.** It gives the worker a tab of its own in your space. Without it the worker runs hidden under your tab
@@ -122,7 +122,7 @@ Split from an explicit `--pane`, never `--current`, once a grid is involved - wi
 ### Start and Brief
 
 ```bash
-herdr agent start "<name>" --kind claude --pane "<pane-id>" -- --model sonnet   # -> .result.agent.agent_status == "idle", ~4s
+herdr agent start "<name>" --kind claude --pane "<pane-id>" -- --model opus --effort medium   # -> .result.agent.agent_status == "idle", ~4s
 herdr agent prompt "<name>" "<brief>" --wait --timeout 600000
 ```
 
@@ -133,7 +133,7 @@ herdr agent prompt "<name>" "<brief>" --wait --timeout 600000
 
 ## Brief
 
-One task per agent, and per `multi-agent-workflow` the tasks in a wave are already independent. Workers do not isolate the working tree, so that check happens before dispatch.
+One task per agent, and per `pstack-workflow` the tasks in a wave are already independent. Workers do not isolate the working tree, so that check happens before dispatch.
 
 The worker sees none of the parent conversation, so the brief carries everything:
 

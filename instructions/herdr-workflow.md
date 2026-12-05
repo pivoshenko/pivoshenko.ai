@@ -2,7 +2,7 @@
 name: Herdr Workflow
 description: "Guardrail against invisible delegation in Herdr."
 tags: [herdr, meta, mode]
-updated_at: 2026-11-17
+updated_at: 2026-12-05
 ---
 
 # Herdr Workflow
@@ -22,16 +22,11 @@ Both fail -> none of this applies, delegate normally.
 
 Why -> a worker appears in the sidebar, can be read while it runs, can be interrupted, and survives the turn that spawned it. An in-process agent is invisible to the user, dies with the turn, and leaves nothing to inspect when it gets something wrong. In-process is cheaper; that is not what is being optimized inside Herdr.
 
-## Relation to Multi-Agent Workflow
+## Relation to Pstack Workflow
 
-This supersedes **only** the substrate choice in `multi-agent-workflow` - the sentences naming the `Agent` tool. Every other rule there still holds, now applied to Herdr workers:
+This supersedes **only** where workers run: a `swarm` or `arena` fan-out, or a wave from `pstack-workflow`, starts Herdr workers instead of `Agent` calls. Everything else there still holds - independence first, waves for dependent tasks, launch without asking, the model from the role's line in `~/.claude/rules/pstack-models.md`, self-contained briefs. A worker is more visible than an in-process agent, not more isolated: two of them writing one file clobber each other exactly the same way.
 
-- Still establish independence first. A worker is more visible than an in-process agent, not more isolated - two of them writing one file clobber each other exactly the same way, and dependent tasks still go in waves
-- Still fan a task list out immediately, one agent per task, launched concurrently, without asking first
-- Still pick the model per task by difficulty, never a blanket default
-- Still write self-contained prompts - a worker sees no more of your conversation than an in-process one would
-
-The one rule that does not survive the swap is `isolation: "worktree"`. Herdr workers have no equivalent; they share whatever tree their `--cwd` points at. Give each agent a disjoint set of paths instead, or make the checkouts yourself and start each agent with its own `--cwd`.
+The one thing that does not survive the swap is a worktree (`isolation: "worktree"`, or pstack's `environment: "cloud"`). Herdr workers have no equivalent; they share whatever tree their `--cwd` points at. Give each agent a disjoint set of paths instead, or make the checkouts yourself and start each agent with its own `--cwd`.
 
 ## App Form
 
@@ -40,7 +35,7 @@ Enough to obey this rule in the Herdr app without loading anything else. Full pr
 ```bash
 space=$(hc get "$HC_TERMINAL_ID" --json | jq -r '.labels["herdr.space"]')
 addr=$(hc run --bg --json --name <name> --cwd "$PWD" --label "herdr.space=$space" \
-  claude --model sonnet "<self-contained brief>" | jq -r .address)
+  claude --model opus --effort medium "<self-contained brief>" | jq -r .address)
 for _ in $(seq 50); do   # the tab appears a moment after hc run returns
   tab=$(herdr-app ls | jq -r --arg t "$addr" '.spaces[].tabs[] | select(any(.terminals[]; .terminal == $t)) | .id')
   [ -n "$tab" ] && break; sleep 0.1
@@ -68,7 +63,7 @@ Split `right` from a wide pane, `down` from a narrow or tall one. Always pass `-
 Model and effort both pass through natively, after `--`:
 
 ```bash
-herdr agent start <name> --kind claude --pane <pane-id> -- --model sonnet
+herdr agent start <name> --kind claude --pane <pane-id> -- --model opus --effort medium
 herdr agent start <name> --kind claude --pane <pane-id> -- --model opus --effort high
 ```
 
