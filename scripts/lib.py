@@ -158,7 +158,6 @@ BANNED = [
 
 # These two document the banned characters, so they quote them on purpose
 PUNCTUATION_ALLOWLIST = [
-    "skills/humanize/",
     "instructions/text-style.md",
 ]
 

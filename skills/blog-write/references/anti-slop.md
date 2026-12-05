@@ -4,7 +4,7 @@ Generated prose = text that could exist without its author. The byline could be 
 
 The refuse-list (hype, vague value, filler) and the rhythm rules live in `SKILL.md`'s draft step. This file adds the tells specific to generated prose. Pattern: **Don't · Why it fails · The move.**
 
-The `humanize` skill's `references/patterns.md` is the canonical catalog of sentence-level tells; this file holds only the blog-shaped material.
+pstack's `unslop` skill holds the sentence-level tells; this file holds only the blog-shaped material.
 
 ---
 
