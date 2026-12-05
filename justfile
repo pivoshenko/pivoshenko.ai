@@ -1,8 +1,11 @@
 default:
     @just --list
 
-audit: audit-workflows
+audit: audit-leaks audit-workflows
     @echo "no Python dependencies"
+
+audit-leaks:
+    betterleaks git . --no-banner --redact
 
 audit-workflows:
     zizmor .

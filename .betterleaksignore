@@ -1,0 +1,7 @@
+# Fingerprints of verified false positives in history: placeholders, test fixtures and docs examples
+# A new false positive gets an inline betterleaks:allow comment instead, since rebase merges rewrite commit SHAs
+2c6a41627c9115670eb00757baca09e2470c9261:skills/anthropics-default/pdf/SKILL.md:generic-password:216
+2c6a41627c9115670eb00757baca09e2470c9261:skills/anthropics-default/pdf/reference.md:generic-password:340
+99be471e0dbbdab59bac016acfc640e259cd0a03:plugins/anthropic-official/plugin-dev/skills/mcp-integration/references/authentication.md:generic-password:199
+99be471e0dbbdab59bac016acfc640e259cd0a03:plugins/anthropic-official/plugin-dev/skills/mcp-integration/references/authentication.md:generic-password:212
+99be471e0dbbdab59bac016acfc640e259cd0a03:plugins/anthropic-official/plugin-dev/skills/mcp-integration/references/authentication.md:generic-password:220
