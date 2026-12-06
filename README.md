@@ -1,4 +1,8 @@
-# pivoshenko.ai
+<p align="center">
+  <a href="https://ai.pivoshenko.dev">
+    <img alt="pivoshenko.ai - My AI workspace focused on developer productivity and agentic efficiency" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.ai/main/assets/preview_social_dark.png" width="800" />
+  </a>
+</p>
 
 <p align="left">
   <a href="https://stand-with-ukraine.pp.ua/">
