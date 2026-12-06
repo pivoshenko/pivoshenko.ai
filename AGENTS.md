@@ -20,7 +20,7 @@ The content is the product. The site is a viewer for it, and it is not in this r
 
 ## Commands
 
-`just --list` for the full set, `just check` (lint, audit, then test) is the pre-PR gate and reproduces CI; the table is in `CONTRIBUTING.md`. Two recipes need a note:
+`just --list` for the full set, `just check` (lint, audit, then test) is the pre-PR gate and reproduces CI; the table is in `CONTRIBUTING.md`. One recipe needs a note:
 
 - `just lint` runs the three content linters in `scripts/`: `lint_skills.py`, `lint_mcps.py` and `lint_instructions.py`
 

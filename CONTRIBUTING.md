@@ -105,7 +105,7 @@ Workflows live in `.github/workflows`:
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-24.04-arm` using `just` and Python 3.14; lints the catalog, then runs tests. `ci-leaks` runs on the same runner and scans the full git history for leaked secrets with betterleaks, the CI counterpart of `just audit-leaks`. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, which is the CI counterpart of `just audit-workflows` |
+| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-24.04-arm` using `just` and Python 3.14; lints the catalog, then runs tests. `ci-leaks` runs on the same runner and scans the full git history for leaked secrets with betterleaks, the CI counterpart of `just audit-leaks`. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, the CI counterpart of `just audit-workflows` |
 | Deploy | Push to `main` touching `skills/`, `mcps/`, `instructions/`, `kasetto.yaml` or `tags.json`, `workflow_dispatch` | Rebuilds `ai.pivoshenko.dev` |
 
 CI must be green before a pull request is merged.
@@ -124,7 +124,7 @@ docs/update-sync-flow-diagram
 refactor/mcps-schema-alignment
 ```
 
-A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect much easier.
+A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect easier.
 
 ### Commits
 
@@ -141,7 +141,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 
 - **type** - one of the prefixes from the table below
-- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is truly cross-cutting
+- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
 - **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
 
