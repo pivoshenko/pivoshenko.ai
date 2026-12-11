@@ -105,7 +105,7 @@ Workflows live in `.github/workflows`:
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-26.04-arm` using `just` and Python 3.14; lints the catalog, then runs tests. `ci-leaks` runs on the same runner and scans the full git history for leaked secrets with betterleaks, the CI counterpart of `just audit-leaks`. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, the CI counterpart of `just audit-workflows` |
+| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-26.04-arm` using `just` and Python 3.15; lints the catalog, then runs tests. `ci-leaks` runs on the same runner and scans the full git history for leaked secrets with betterleaks, the CI counterpart of `just audit-leaks`. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, the CI counterpart of `just audit-workflows` |
 | Deploy | Push to `main` touching `skills/`, `mcps/`, `instructions/`, `kasetto.yaml` or `tags.json`, `workflow_dispatch` | Rebuilds `ai.pivoshenko.dev` |
 
 CI must be green before a pull request is merged.
