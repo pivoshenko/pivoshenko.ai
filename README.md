@@ -1,6 +1,9 @@
 <p align="center">
   <a href="https://ai.pivoshenko.dev">
-    <img alt="pivoshenko.ai - My AI workspace focused on developer productivity and agentic efficiency" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.ai/main/assets/preview_social_dark.png" width="640" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pivoshenko/pivoshenko.ai/main/assets/preview_readme_dark.svg" />
+      <img alt="pivoshenko.ai - My AI workspace focused on developer productivity and agentic efficiency" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko.ai/main/assets/preview_readme_light.svg" width="640" />
+    </picture>
   </a>
 </p>
 
