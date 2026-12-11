@@ -12,7 +12,7 @@
   muted             #a8a29e -> #57534e
   dim               #78716c -> #736b66
 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="'JetBrainsMono Nerd Font Mono','JetBrainsMono NFM',ui-monospace,Menlo,monospace">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 31 1280 578" width="1280" height="578" font-family="'JetBrainsMono Nerd Font Mono','JetBrainsMono NFM',ui-monospace,Menlo,monospace">
   <text x="60" y="264" font-size="104" font-weight="700" fill="#292524">pivoshenko</text>
   <text x="26" y="458" font-size="200" font-weight="700" fill="#5a5e9a">.ai</text>
   <rect x="404" y="348" width="60" height="110" fill="#5a5e9a" opacity="0.35"/>
