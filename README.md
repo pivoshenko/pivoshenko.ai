@@ -14,6 +14,8 @@
 
 ## Overview
 
+This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here.
+
 This repository is managed with [Kasetto](https://github.com/pivoshenko/kasetto). It pulls personal **and** external skills, MCPs, and instructions from upstream repositories into one synced setup. The full source list lives in [`kasetto.yaml`](kasetto.yaml).
 
 **What's in here?**

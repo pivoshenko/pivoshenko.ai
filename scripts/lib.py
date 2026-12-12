@@ -15,7 +15,7 @@ def parse_frontmatter(md):
     Deliberately supports only the YAML forms this repo actually uses: plain
     scalars, double-quoted scalars, folded `>-` blocks and inline `[a, b]` lists.
     Anything else is reported rather than guessed at, so the linter can never
-    disagree silently with the `yaml` parser the site build uses (in the `pivoshenko.sites` monorepo).
+    disagree silently with the `yaml` parser the site build uses (in the `pivoshenko.core` monorepo).
     """
     m = _BLOCK.match(md)
     if not m:

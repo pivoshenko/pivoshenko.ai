@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Read First
 
-- `instructions/` is the source of truth for the author's **global** agent rules - Kasetto syncs each file into `~/.claude/CLAUDE.md` as a managed block, so editing one changes how every agent session behaves, everywhere. Higher-stakes than a skill edit
+- `instructions/` is the source of truth for the author's **global** agent rules - [Kasetto](https://github.com/pivoshenko/kasetto) syncs each file into `~/.claude/CLAUDE.md` as a managed block, so editing one changes how every agent session behaves, everywhere. Higher-stakes than a skill edit
 - A malformed frontmatter block, or a skill directory without a `SKILL.md`, breaks the whole ai.pivoshenko.dev build, not just one card
 
 ## What This Repository Is
 
-A catalog of agent **skills**, **MCPs**, and **instructions**, distributed to local agent configs by [Kasetto](https://github.com/pivoshenko/kasetto). The catalog is rendered at `ai.pivoshenko.dev` by a separate site. The README has the full picture.
+A catalog of agent **skills**, **MCPs**, and **instructions**, distributed to local agent configs by Kasetto. The catalog is rendered at `ai.pivoshenko.dev` by a separate site. The README has the full picture.
 
 It is a content-only repository. The parts:
 
@@ -17,12 +17,6 @@ It is a content-only repository. The parts:
 - **Scripts** - `scripts/`, stdlib-only Python 3 linters that check the content contract. They run from the repository root with whatever `python3` is on PATH, so there is no virtualenv, lockfile or third-party import - the hand-rolled frontmatter and `kasetto.yaml` parsers in `lib.py` exist for that reason. Each linter is run as `python3 scripts/lint_<kind>.py`, which puts `scripts/` on `sys.path` so `lib` resolves
 
 The content is the product. The site is a viewer for it, and it is not in this repository.
-
-## Commands
-
-`just --list` for the full set, `just check` (lint, audit, then test) is the pre-PR gate and reproduces CI; the table is in `CONTRIBUTING.md`. One recipe needs a note:
-
-- `just lint` runs the three content linters in `scripts/`: `lint_skills.py`, `lint_mcps.py` and `lint_instructions.py`
 
 ## Content Architecture
 
@@ -54,4 +48,4 @@ Declares what gets pulled where. Local skills and instructions use `source: http
 
 ## Conventions
 
-Commits, branches, CI, and the skill-authoring rule are covered in `CONTRIBUTING.md`. Commit scopes used here are the asset kind or area (`skills`, `mcps`, `instructions`, `justfile`).
+Commands, commits, branches, and the skill-authoring rule are covered in `CONTRIBUTING.md`. Commit scopes used here are the asset kind or area (`skills`, `mcps`, `instructions`, `justfile`).

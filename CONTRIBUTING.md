@@ -7,8 +7,6 @@
     - [How to Submit an Enhancement](#how-to-submit-an-enhancement)
   - [Code Contributions](#code-contributions)
     - [Local Development](#local-development)
-    - [Authoring Skills](#authoring-skills)
-    - [CI/CD](#cicd)
     - [Branches](#branches)
     - [Commits](#commits)
     - [Pull Requests](#pull-requests)
@@ -36,8 +34,7 @@ Open a bug report and provide the following:
 - Relevant environment details (for example OS, runtime, browser, framework versions)
 - Logs, stack traces, screenshots, or recordings when useful
 
-If the issue is intermittent, describe how often it happens and known triggers.
-If the issue appeared after a change, mention the last known working version or commit if available.
+If the issue is intermittent, describe how often it happens and known triggers. If the issue appeared after a change, mention the last known working version or commit if available.
 
 ## Suggesting Enhancements
 
@@ -60,38 +57,26 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 ### Local Development
 
-This repository is content only. The content linters under `scripts/` are stdlib-only Python 3, so a `python3` on PATH is the only thing you need.
+This project needs a `python3` on PATH and [betterleaks](https://github.com/betterleaks/betterleaks). The repository is content only, and the content linters under `scripts/` are stdlib-only Python 3, so there is nothing else to install.
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
 | Command | What it does |
 | --- | --- |
-| `just lint` | Runs the three content linters: every `SKILL.md` in `skills/`, every server definition in `mcps/` against `kasetto.yaml`, and every rule in `instructions/` |
-| `just audit` | Runs `audit-leaks` and `audit-workflows`; the linters are stdlib-only, so there are no third-party dependencies to check |
-| `just audit-leaks` | Scans the git history for leaked secrets with betterleaks; known false positives are listed in `.betterleaksignore`, new ones take an inline `betterleaks:allow` comment |
-| `just audit-workflows` | Audits `.github/workflows` with `zizmor` |
+| `just lint` | Lints `skills/`, `mcps/` and `instructions/` with the linters in `scripts/` |
+| `just audit` | Runs `audit-leaks` |
+| `just audit-leaks` | Scans the git history for secrets with betterleaks |
 | `just check` | Runs `lint`, then `audit` |
 | `just refresh` | Runs `check` |
-
-1. Fork the repository and clone your fork locally
-2. Create a branch following the naming pattern below
-3. Make your changes and run `just check` before opening a pull request
-
-> [!IMPORTANT]
-> Behavioral code changes should include or update tests.
-
-### Authoring Skills
 
 A skill is a directory under `skills/` holding a `SKILL.md` and, when it needs them, `references/`, `scripts/`, `assets/`, and `preview/` subdirectories.
 
 `SKILL.md` carries instructions and nothing else - prose, rules, numbered flow steps, and the short inline commands those steps run. Every artifact an agent copies out, fills in, or matches its own output against lives in a subdirectory and is referenced from `SKILL.md` by relative path:
 
-| Directory | What goes there |
-| --- | --- |
-| `references/` | Body templates, report formats, output shapes, syntax tables, and any long-form background the flow links rather than inlines |
-| `scripts/` | Executable helpers the flow invokes |
-| `assets/` | Files shipped as-is - CSS, HTML templates, images, fonts |
-| `preview/` | Renderable demos of what the skill produces |
+- `references/` - Body templates, report formats, output shapes, syntax tables, and any long-form background the flow links rather than inlines
+- `scripts/` - Executable helpers the flow invokes
+- `assets/` - Files shipped as-is - CSS, HTML templates, images, fonts
+- `preview/` - Renderable demos of what the skill produces
 
 The test for a fenced block: if an agent would copy it out or match against it, it is an artifact and it moves, however short. A snippet that only illustrates the rule in the sentence above it may stay inline, under roughly ten lines.
 
@@ -99,32 +84,31 @@ Why this matters: `SKILL.md` is loaded in full every time the skill triggers, wh
 
 Link a reference the way the existing skills do - `Full table -> [references/callouts.md](references/callouts.md)` - so the agent knows what it will get before spending a read.
 
-### CI/CD
+This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here. CI runs there: it lints this catalog and scans for leaked secrets on every change, and deploys `ai.pivoshenko.dev` from release tags.
 
-Workflows live in `.github/workflows`:
+1. Fork the repository and clone your fork locally
+2. Create a branch using the naming pattern described below
+3. Make your changes, then run `just check` before opening a pull request
 
-| Workflow | Trigger | What it does |
-| --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-26.04-arm` using `just` and Python 3.15; lints the catalog, then runs tests. `ci-leaks` runs on the same runner and scans the full git history for leaked secrets with betterleaks, the CI counterpart of `just audit-leaks`. `ci-workflows` runs on the same runner and audits `.github/workflows` with `zizmor`, the CI counterpart of `just audit-workflows` |
-| Deploy | Push to `main` touching `skills/`, `mcps/`, `instructions/`, `kasetto.yaml` or `tags.json`, `workflow_dispatch` | Rebuilds `ai.pivoshenko.dev` |
+> [!IMPORTANT]
+> Behavioral code changes should include or update tests.
 
-CI must be green before a pull request is merged.
+There are no GitHub Actions workflows, so `just check` locally is the whole gate.
 
 ### Branches
 
-Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits.
-The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
+Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits. The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
 
 Examples:
 
 ```
-feat/github-token-refresh
-fix/private-repo-archive-auth
-docs/update-sync-flow-diagram
-refactor/mcps-schema-alignment
+feat/github-pr-review-skill
+fix/skill-frontmatter-tags
+docs/instructions-text-style
+refactor/mcps-placeholder-names
 ```
 
-A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect easier.
+A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect much easier.
 
 ### Commits
 
@@ -141,7 +125,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 
 - **type** - one of the prefixes from the table below
-- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is cross-cutting
+- **scope** - the module, command, or area being changed (e.g. `skills`, `mcps`, `instructions`, `plugins`, `kasetto`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
 - **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
 
@@ -156,7 +140,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 | `test`     | Adding, updating, or fixing tests without changing production code                                      |
 | `chore`    | Maintenance tasks that don't affect source code or tests (dependency bumps, config tweaks, .gitignore)  |
 | `ci`       | Changes to CI/CD configuration and scripts (GitHub Actions, workflows, pipelines)                       |
-| `build`    | Changes to the build system or external dependencies (Cargo.toml, build scripts, Makefile)              |
+| `build`    | Changes to the build system or external dependencies (manifests, build scripts, justfile)               |
 | `perf`     | A code change that improves performance without altering functionality                                  |
 | `style`    | Formatting-only changes (whitespace, semicolons, linting) with no logic changes                         |
 | `design`   | Changes to visual or UI design assets and layout                                                        |
@@ -165,10 +149,10 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 **Examples**
 
 ```
-feat(sync): support skills source sub-directory selection
-fix(github): url-encode git refs in API tarball endpoint
-refactor(mcps): align mcps[] schema with skills[]
-docs(config): document browser URL auto-rewriting for --config
+feat(skills): add the git-issue-triage skill
+fix(plugins): pin the marketplace branch
+feat(mcps): add the linear server
+docs(instructions): keep contributor commands out of README and AGENTS
 ```
 
 ### Pull Requests

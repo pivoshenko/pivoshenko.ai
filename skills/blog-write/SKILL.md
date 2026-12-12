@@ -7,7 +7,7 @@ updated_at: 2026-12-05
 
 # Blog Write
 
-Target: `pivoshenko.dev`, posts at `sites/dev/content/posts/*.mdx` in the `pivoshenko.sites` monorepo.
+Target: `pivoshenko.dev`, posts at `dev/site/content/posts/*.mdx` in the `pivoshenko.core` monorepo.
 
 Goal = bespoke content. The post must contain things only the author could write - numbers, failures, decisions, opinions. Anything the first Google result could say -> delete. Padding is where generic prose comes from.
 
@@ -69,9 +69,9 @@ One section at a time. Each section carries >=1 author-only artifact (number, er
 
 ### 6. Ship
 
-- File: `sites/dev/content/posts/<kebab-slug>.mdx`
+- File: `dev/site/content/posts/<kebab-slug>.mdx`
 - Frontmatter: `title`, `date` (today, `YYYY-MM-DD`), `description` (1-2 plain sentences, no hype), `tags` (lowercase kebab-case, single word preferred)
-- `just check` from the `pivoshenko.sites` root must pass
+- `just check` from the `pivoshenko.core` root must pass
 - Draft lives in the vault -> set `status: published` + `published_url` on that note; leave the rest of the note alone
 
 ## Rules
