@@ -215,26 +215,6 @@
     "update": [
       "productivity"
     ],
-    "terraform-style-guide": [
-      "terraform",
-      "iac"
-    ],
-    "terraform-test": [
-      "terraform",
-      "iac"
-    ],
-    "terraform-search-import": [
-      "terraform",
-      "iac"
-    ],
-    "refactor-module": [
-      "terraform",
-      "iac"
-    ],
-    "terraform-stacks": [
-      "terraform",
-      "iac"
-    ],
     "deploy-checklist": [
       "engineering",
       "deploy"
@@ -296,9 +276,6 @@
     ],
     "motherduckdb/agent-skills": [
       "motherduck"
-    ],
-    "hashicorp/agent-skills": [
-      "terraform"
     ]
   },
   "mcps": {
