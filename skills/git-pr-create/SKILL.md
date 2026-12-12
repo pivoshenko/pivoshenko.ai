@@ -40,15 +40,15 @@ Open GitHub PR for current branch. No confirm.
    - Fetch the repo's labels once: `gh label list --limit 200 --json name -q '.[].name'`. Why -> detection, not hardcoding: this skill syncs globally and runs on forks and third-party repos, where the bare names exist and a namespaced taxonomy does not
    - Resolve the title `<type>` through its candidate chain, first existing name wins:
 
-     | Intent | Candidate chain |
-     | --- | --- |
-     | `feat` | `type: enhancement` -> `enhancement` -> `feature` |
-     | `fix` | `type: bug` -> `bug` |
-     | `docs` | `type: documentation` -> `documentation` -> `docs` |
-     | `perf` | `performance` -> `type: enhancement` -> `enhancement` |
-     | `refactor` / `chore` / `build` / `ci` | `type: maintenance` -> `maintenance` -> `chore` |
-     | `test` | `type: maintenance` -> `tests` -> `test` |
-     | breaking change in commits/body | `type: breaking` -> `breaking-change` -> `breaking` |
+     | Intent                                | Candidate chain                                       |
+     | ------------------------------------- | ----------------------------------------------------- |
+     | `feat`                                | `type: enhancement` -> `enhancement` -> `feature`     |
+     | `fix`                                 | `type: bug` -> `bug`                                  |
+     | `docs`                                | `type: documentation` -> `documentation` -> `docs`    |
+     | `perf`                                | `performance` -> `type: enhancement` -> `enhancement` |
+     | `refactor` / `chore` / `build` / `ci` | `type: maintenance` -> `maintenance` -> `chore`       |
+     | `test`                                | `type: maintenance` -> `tests` -> `test`              |
+     | breaking change in commits/body       | `type: breaking` -> `breaking-change` -> `breaking`   |
 
    - Whole chain missing -> drop that label and say which in the output. Never `gh label create`
    - Exactly one `type: *` label per PR -> title type and breaking both resolving to `type: *` names, breaking wins and the title-type label is dropped
@@ -90,6 +90,7 @@ Same as commits:
 - Whole title ≤ 72 chars (matches `git-commit` header limit)
 
 Examples:
+
 - `feat(auth): add oauth login flow`
 - `fix(api): handle timeout on retry`
 - `refactor: extract user service`

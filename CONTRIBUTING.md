@@ -61,13 +61,13 @@ This project needs a `python3` on PATH and [betterleaks](https://github.com/bett
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
-| Command | What it does |
-| --- | --- |
-| `just lint` | Lints `skills/`, `mcps/` and `instructions/` with the linters in `scripts/` |
-| `just audit` | Runs `audit-leaks` |
-| `just audit-leaks` | Scans the git history for secrets with betterleaks |
-| `just check` | Runs `lint`, then `audit` |
-| `just refresh` | Runs `check` |
+| Command            | What it does                                                                |
+| ------------------ | --------------------------------------------------------------------------- |
+| `just lint`        | Lints `skills/`, `mcps/` and `instructions/` with the linters in `scripts/` |
+| `just audit`       | Runs `audit-leaks`                                                          |
+| `just audit-leaks` | Scans the git history for secrets with betterleaks                          |
+| `just check`       | Runs `lint`, then `audit`                                                   |
+| `just refresh`     | Runs `check`                                                                |
 
 A skill is a directory under `skills/` holding a `SKILL.md` and, when it needs them, `references/`, `scripts/`, `assets/`, and `preview/` subdirectories.
 
@@ -127,7 +127,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 - **type** - one of the prefixes from the table below
 - **scope** - the module, command, or area being changed (e.g. `skills`, `mcps`, `instructions`, `plugins`, `kasetto`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
-- **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
+- **body** - optional; use it to explain _why_, not _what_; wrap at 72 characters
 
 **Type prefixes**
 

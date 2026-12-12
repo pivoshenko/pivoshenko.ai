@@ -16,7 +16,7 @@ updated_at: 2026-12-05
 
 Detect -> start -> brief -> wait -> collect -> verify -> clean up.
 
-The `herdr-workflow` instruction decides *that* subagents become Herdr workers. This decides *how*. Policy lives there; do not restate it here.
+The `herdr-workflow` instruction decides _that_ subagents become Herdr workers. This decides _how_. Policy lives there; do not restate it here.
 
 ## Detect
 
@@ -100,11 +100,11 @@ herdr pane layout --pane "<root-pane-id>"                    # -> .result.layout
 
 **Measure the worker tab's root pane, never `$HERDR_PANE_ID`.** Your own pane is whatever the user's split left it; a fresh tab spans the terminal.
 
-| Tab 136 x 43 | Grid | Per pane | |
-| --- | --- | --- | --- |
-| 4 workers | 2 x 2 | 68 x 21 | ok |
-| 4 workers | 4 x 1 | 34 x 43 | too narrow |
-| 3 workers | 1 x 3 | 136 x 14 | too short |
+| Tab 136 x 43 | Grid  | Per pane |            |
+| ------------ | ----- | -------- | ---------- |
+| 4 workers    | 2 x 2 | 68 x 21  | ok         |
+| 4 workers    | 4 x 1 | 34 x 43  | too narrow |
+| 3 workers    | 1 x 3 | 136 x 14 | too short  |
 
 **Budget = `floor(width / 68) * floor(height / 20)`, minimum 1.** More than the budget -> a second tab, never thinner splits. Tasks beyond it wait for a free pane: reuse a finished worker's pane or close it and split fresh. Never queue two tasks into one live agent.
 

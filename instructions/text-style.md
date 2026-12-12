@@ -13,7 +13,7 @@ Applies to everything written: source files, docs, commit messages, PR bodies, i
 
 **Stay in ASCII.** Typographic characters get normalized as they are written, not cleaned up later:
 
-- Em dash `—` -> a spaced hyphen ` - `
+- Em dash `—` -> a spaced hyphen `-`
 - En dash `–` -> a plain hyphen `-`
 - Curly quotes `“ ” ‘ ’` -> straight `"` and `'`
 - Ellipsis `…` -> three periods `...`

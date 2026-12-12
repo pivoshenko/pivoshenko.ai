@@ -15,19 +15,19 @@ Read-only sweep -> per-site report (ok / attention / action) -> confirm -> apply
 
 Team `pivoshenko`. All sites live in one private monorepo, `pivoshenko/pivoshenko.core`, checked out at `~/Development/sources/pivoshenko.core`; each site's app lives in `<name>/site/`. Every path in the checks below is relative to that monorepo root.
 
-| Project | Site Dir | Domain |
-| --- | --- | --- |
-| `pivoshenko-dev` | `dev/site` | `pivoshenko.dev`, `www.pivoshenko.dev` |
-| `pivoshenko-ai` | `ai/site` | `ai.pivoshenko.dev` |
-| `pivoshenko-theme` | `theme/site` | `theme.pivoshenko.dev` |
-| `pivoshenko-startpage` | `startpage/site` | `startpage.pivoshenko.dev` |
-| `pivoshenko-wallpapers` | `wallpapers/site` | `wallpapers.pivoshenko.dev` |
+| Project                 | Site Dir          | Domain                                 |
+| ----------------------- | ----------------- | -------------------------------------- |
+| `pivoshenko-dev`        | `dev/site`        | `pivoshenko.dev`, `www.pivoshenko.dev` |
+| `pivoshenko-ai`         | `ai/site`         | `ai.pivoshenko.dev`                    |
+| `pivoshenko-theme`      | `theme/site`      | `theme.pivoshenko.dev`                 |
+| `pivoshenko-startpage`  | `startpage/site`  | `startpage.pivoshenko.dev`             |
+| `pivoshenko-wallpapers` | `wallpapers/site` | `wallpapers.pivoshenko.dev`            |
 
 Each Vercel project builds from Root Directory `<name>/site`, with install `pnpm install --frozen-lockfile`, build `pnpm build`, and "affected projects" skipping on (`enableAffectedProjectsDeployments`). Each site's `vercel.json` turns git deploys on `main` off, so production ships only from a release tag through the monorepo's `deploy-<name>.yaml` (`npx vercel deploy --prod` with `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_<NAME>_PROJECT_ID`); production deployments that are not from a tag, and deploy hooks, are drift. `ai`, `theme` and `wallpapers` read their content from their own unit folder in the monorepo.
 
 Shared foundation: `ui/` in the same monorepo, still named `pivoshenko.ui`, consumed as `workspace:*`. Config and chrome live there - `baseNextConfig`, `<SiteLayout>`, tokens - so a fix there lands in the same commit as the sites and deploys with them; there is no tag bump. Prefer shared fixes over per-site duplication.
 
-Mind the two path shapes: sites *import* `pivoshenko.ui/next/config`, but on disk that file is `ui/ui/next/config.ts` (the package export strips the leading `ui/`). Grep the disk path; a grep of the import path finds nothing and reads as "no shared headers" when the opposite is true.
+Mind the two path shapes: sites _import_ `pivoshenko.ui/next/config`, but on disk that file is `ui/ui/next/config.ts` (the package export strips the leading `ui/`). Grep the disk path; a grep of the import path finds nothing and reads as "no shared headers" when the opposite is true.
 
 Monorepo missing locally -> run the MCP-side checks anyway, mark the code-side ones `skipped (no local repo)`, and name them. Never infer a code-side verdict from the dashboard.
 
@@ -41,7 +41,7 @@ First, `mcp__vercel__list_projects` on team `pivoshenko`: any project not in the
 
 - Check: the shared source first - `grep -n headers ui/ui/next/config.ts` - then per site, `grep -n headers <site>/site/vercel.json <site>/site/next.config.ts` and `ls <site>/site/middleware.ts`
 - Optimal: `headers()` defined once in `baseNextConfig`, inherited by all 5
-- A site may narrow the shared set in its own `next.config.ts`, but only by awaiting `baseNextConfig.headers?.()` and filtering - that keeps one source of truth and makes the exception visible. `pivoshenko.startpage` does this for `X-Frame-Options` (it's meant to be framed). A site that *redefines* headers from scratch, or sets them in `vercel.json`, = **attention**: it silently stops inheriting later additions
+- A site may narrow the shared set in its own `next.config.ts`, but only by awaiting `baseNextConfig.headers?.()` and filtering - that keeps one source of truth and makes the exception visible. `pivoshenko.startpage` does this for `X-Frame-Options` (it's meant to be framed). A site that _redefines_ headers from scratch, or sets them in `vercel.json`, = **attention**: it silently stops inheriting later additions
 - Absent from the shared config -> **action**, one fix for all 5. Minimum set:
 
   ```

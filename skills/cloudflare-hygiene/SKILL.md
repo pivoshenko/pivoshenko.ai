@@ -16,7 +16,7 @@ Periodic posture sweep over live zones: preflight -> sweep (read-only) -> report
 3. All work goes through `mcp__cloudflare__execute`, which runs a JS async arrow function - not a plain REST caller. Every call in this skill is shorthand for that shape:
 
    ```js
-   async () => cloudflare.request({ method: "GET", path: `/zones/${zoneId}/settings/ssl` })
+   async () => cloudflare.request({ method: "GET", path: `/zones/${zoneId}/settings/ssl` });
    ```
 
    `accountId` is pre-injected; zone ids come from step 1. Returns `{success, status, result, errors, result_info}` - read `errors[0].code` for the 9109 probe, `result_info.total_pages` to paginate. Batch a whole category's GETs into one `execute` call (loop inside the function, return an object) - one round-trip per category beats one per setting. `mcp__cloudflare__search` (OpenAPI spec, refs resolved) for endpoint/body shapes; `mcp__cloudflare__docs` for product behavior
@@ -69,4 +69,4 @@ The `cloudflare` MCP is a remote OAuth server (`https://mcp.cloudflare.com/mcp`)
 - Never report a finding this file predicts - the verdict comes from the run, not from here. Baked-in findings are how an audit skill rots
 - Report-only is valid - fixing is optional, never assumed
 - Free-plan limits: some managed-WAF rules, Bot Management depth, and Page Rules count are plan-gated - report the gap, don't pretend it's fixable on Free
-- Boundaries: Workers/Pages/KV/D1/R2/Terraform -> `cloudflare`; registrar-side DNS, origin-server config, email DNS *content* policy -> out of scope, name it
+- Boundaries: Workers/Pages/KV/D1/R2/Terraform -> `cloudflare`; registrar-side DNS, origin-server config, email DNS _content_ policy -> out of scope, name it

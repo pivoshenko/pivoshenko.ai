@@ -93,7 +93,7 @@ Reading a worker's screen is for diagnosing one that went wrong, not for collect
 
 ## Exception
 
-Agents the harness itself spawns - plan mode's mandated `Explore` and `Plan` agents - are not a discretionary choice and stay in-process. This rule governs delegation *you* choose.
+Agents the harness itself spawns - plan mode's mandated `Explore` and `Plan` agents - are not a discretionary choice and stay in-process. This rule governs delegation _you_ choose.
 
 ## Cleanup
 

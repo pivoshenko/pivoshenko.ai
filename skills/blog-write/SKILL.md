@@ -40,7 +40,7 @@ No thesis -> no post, only notes. Say so and help find one.
 
 Information = DAG. A section may only use concepts established by earlier sections.
 
-- List sections; for each write the *main point* (a claim, not a heading)
+- List sections; for each write the _main point_ (a claim, not a heading)
 - Mark dependencies: section C leans on B's claim -> B comes first
 - Every section needs an edge to the thesis; no edge -> cut
 - Check: read points in order, circle any term/claim not yet introduced -> reorder or add setup

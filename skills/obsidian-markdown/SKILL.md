@@ -12,11 +12,11 @@ Obsidian = CommonMark + GFM + extensions below. Standard markdown assumed; this 
 ## Wikilinks
 
 ```markdown
-[[Note Name]]                 link to note
-[[Note Name|Display Text]]    custom text
-[[Note Name#Heading]]         link to heading
-[[Note Name#^block-id]]       link to block
-[[#Heading]]                  same-note heading
+[[Note Name]] link to note
+[[Note Name|Display Text]] custom text
+[[Note Name#Heading]] link to heading
+[[Note Name#^block-id]] link to block
+[[#Heading]] same-note heading
 ```
 
 In-vault -> wikilink (Obsidian tracks renames). External URL -> `[text](url)`. Never markdown-link vault notes.
@@ -63,8 +63,8 @@ YAML at top of file. Defaults Obsidian understands: `tags`, `aliases`, `cssclass
 ```markdown
 ==highlight==
 %%hidden comment%%
-$e^{2i\pi}$ inline  /  $$block$$
-Text with footnote[^1].  /  inline.^[Inline footnote.]
+$e^{2i\pi}$ inline / $$block$$
+Text with footnote[^1]. / inline.^[Inline footnote.]
 ```
 
 Mermaid: fenced ```mermaid block; `class NodeName internal-link;` makes nodes link to notes.

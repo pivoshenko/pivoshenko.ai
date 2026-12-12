@@ -72,6 +72,7 @@ Same grammar as `git-commit` and `git-pr-create`:
 The title is the type signal: `fix(` is what makes `type: bug` the obvious label in step 7.
 
 Examples:
+
 - `fix(api): handle timeout on retry`
 - `feat(catalog): filter skills by tag`
 - `docs(readme): document the sync contract`
@@ -88,20 +89,20 @@ gh label list --limit 200 --json name -q '.[].name'
 
 Resolve each intended label through its candidate chain, first existing name wins:
 
-| Intent | Candidate chain |
-| --- | --- |
-| `feat` | `type: enhancement` -> `enhancement` -> `feature` |
-| `fix` | `type: bug` -> `bug` |
-| `docs` | `type: documentation` -> `documentation` -> `docs` |
-| `perf` | `performance` -> `type: enhancement` -> `enhancement` |
-| `refactor` / `chore` / `build` / `ci` | `type: maintenance` -> `maintenance` -> `chore` |
-| `test` | `type: maintenance` -> `tests` -> `test` |
-| breaking change | `type: breaking` -> `breaking-change` -> `breaking` |
-| dependency bump | `type: dependencies` -> `dependencies` -> `deps` |
-| security | `type: security` -> `security` |
-| priority | `priority: <level>` -> `<level> priority` -> `<level>` |
-| blocked | `status: blocked` -> `blocked` |
-| duplicate | `status: duplicate` -> `duplicate` |
+| Intent                                | Candidate chain                                        |
+| ------------------------------------- | ------------------------------------------------------ |
+| `feat`                                | `type: enhancement` -> `enhancement` -> `feature`      |
+| `fix`                                 | `type: bug` -> `bug`                                   |
+| `docs`                                | `type: documentation` -> `documentation` -> `docs`     |
+| `perf`                                | `performance` -> `type: enhancement` -> `enhancement`  |
+| `refactor` / `chore` / `build` / `ci` | `type: maintenance` -> `maintenance` -> `chore`        |
+| `test`                                | `type: maintenance` -> `tests` -> `test`               |
+| breaking change                       | `type: breaking` -> `breaking-change` -> `breaking`    |
+| dependency bump                       | `type: dependencies` -> `dependencies` -> `deps`       |
+| security                              | `type: security` -> `security`                         |
+| priority                              | `priority: <level>` -> `<level> priority` -> `<level>` |
+| blocked                               | `status: blocked` -> `blocked`                         |
+| duplicate                             | `status: duplicate` -> `duplicate`                     |
 
 - Whole chain missing -> drop that label and say so in the output. Never `gh label create`
 - Exactly one `type: *` per issue. Pick the dominant type, never two

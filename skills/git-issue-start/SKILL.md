@@ -27,18 +27,19 @@ Issue -> assign -> branch -> checked out. No confirm.
 5. Dirty tree -> stop. Tell the user to stash or commit first. Same reasoning as `git-branch-create` step 2: `checkout -b` carries staged and unstaged changes into the new branch silently
 6. Derive the branch type from the issue's `type: *` label:
 
-   | Issue label | Branch type |
-   | --- | --- |
-   | `type: bug` | `fix` |
-   | `type: enhancement` | `feat` |
-   | `type: documentation` | `docs` |
-   | `type: maintenance` | `chore` |
-   | `type: security` | `fix` |
-   | `type: dependencies` | `build` |
+   | Issue label           | Branch type |
+   | --------------------- | ----------- |
+   | `type: bug`           | `fix`       |
+   | `type: enhancement`   | `feat`      |
+   | `type: documentation` | `docs`      |
+   | `type: maintenance`   | `chore`     |
+   | `type: security`      | `fix`       |
+   | `type: dependencies`  | `build`     |
 
    Bare names count too (`bug`, `enhancement`, `documentation`, `maintenance`, `security`, `dependencies`, `deps`) - same row. `type: breaking` carries no branch type of its own; fall through
 
    No type label -> read the title's conventional prefix (`fix(api): ...` -> `fix`). No prefix either -> infer from title + body against `git-commit`'s **Type Pick** table. Two type labels -> pick the dominant one, never compound the branch name
+
 7. Name and base follow `git-branch-create` exactly - its **Naming** section and its base-detection incantation. Do not restate either. The desc is the issue title, kebab-cased, verb made imperative present, with the whole `<type>/<desc>` name 60 chars or fewer; over -> cut per that skill's desc rules, never truncate mid-word
 8. Name conflict check, before the tracker changes: `git show-ref --verify --quiet refs/heads/<name>` succeeds -> the branch already exists; stop, surface the conflict, no overwrite. Why -> checking after assignment would halt the run with the issue assigned and labelled in progress but no branch created - the exact half-state the Rules forbid
 9. Assign to self: `gh issue edit <n> --add-assignee @me`

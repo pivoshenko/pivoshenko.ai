@@ -19,17 +19,17 @@ Read `pstack/docs/harness/claude-code.md` next to it once per session first. It 
 
 ## Triggers
 
-| Task                                                                                        | Skill                                          |
-| ------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| A list of independent tasks                                                                 | `swarm`, slice shape, launched without asking  |
-| A novel design or artifact where one attempt would lock in the wrong shape                  | `arena`                                        |
-| Writing or editing prose a person reads: README, docs, PR body, commit message, issue, post | `unslop`                                       |
-| Writing or reviewing docs, RFCs, READMEs, PR descriptions                                   | `technical-writing`                            |
-| Non-trivial code that crosses a function or module boundary                                 | `architect`                                    |
-| User asks for TDD, a failing test, or a regression test                                     | `tdd`                                          |
-| Sizing a diff, or tempted to add an abstraction, layer, or option                           | `principle-laziness-protocol`                  |
-| Multi-step work: a sweep, migration, or run of similar edits                                | `principle-sequence-verifiable-units`          |
-| About to declare a task done                                                                | `principle-prove-it-works`                     |
+| Task                                                                                        | Skill                                         |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| A list of independent tasks                                                                 | `swarm`, slice shape, launched without asking |
+| A novel design or artifact where one attempt would lock in the wrong shape                  | `arena`                                       |
+| Writing or editing prose a person reads: README, docs, PR body, commit message, issue, post | `unslop`                                      |
+| Writing or reviewing docs, RFCs, READMEs, PR descriptions                                   | `technical-writing`                           |
+| Non-trivial code that crosses a function or module boundary                                 | `architect`                                   |
+| User asks for TDD, a failing test, or a regression test                                     | `tdd`                                         |
+| Sizing a diff, or tempted to add an abstraction, layer, or option                           | `principle-laziness-protocol`                 |
+| Multi-step work: a sweep, migration, or run of similar edits                                | `principle-sequence-verifiable-units`         |
+| About to declare a task done                                                                | `principle-prove-it-works`                    |
 
 ## Delegation
 

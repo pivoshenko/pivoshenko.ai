@@ -22,6 +22,7 @@ Groom the open backlog. Read-only sweep -> bucketed report -> per-category confi
    ```
 
    Why -> one batched fetch, never `gh issue view` per issue. A 60-issue backlog is 60 round trips that way, and the list payload carries every field the buckets need except the Stale comment count, fetched per **Stale**. Not `comments` - that field returns every comment body for every open issue, a context blowout on exactly the big backlogs this skill targets. 200 rows returned -> the cap was hit and the sweep is not authoritative; raise `--limit` or paginate before bucketing, and say so in the report
+
 2. Zero open issues -> say so, stop. No report, no proposals
 3. Corroborating fetch, only if step 1 produced **Closeable** candidates:
 
@@ -30,6 +31,7 @@ Groom the open backlog. Read-only sweep -> bucketed report -> per-category confi
    ```
 
    Grep those bodies for `#<n>`. Why -> a merged PR naming the issue is the only close signal that does not require reading the tree. 100 rows returned -> the cap was hit; raise `--limit` or paginate before treating the grep as evidence
+
 4. Bucket every open issue into exactly one category. See **Buckets**
 5. Report. One line per issue, grouped, counts in each heading. See **Report Format**
 6. Confirm **per category**, never per issue and never all-at-once. `AskUserQuestion`, multiSelect, one option per non-empty actionable category. Why -> closing is irreversible in effect even though technically reopenable, relabelling is not, and the user is entitled to accept "labels yes, closes no"
@@ -95,20 +97,20 @@ Fully labelled (`type: *` present, recently touched). **Count only, do not list.
 
 Never hardcode the namespaced taxonomy. Detect it with the `gh label list` from Flow step 1, then resolve each intended label through its candidate chain, first existing name wins:
 
-| Intent | Candidate chain |
-| --- | --- |
-| `feat` | `type: enhancement` -> `enhancement` -> `feature` |
-| `fix` | `type: bug` -> `bug` |
-| `docs` | `type: documentation` -> `documentation` -> `docs` |
-| `perf` | `performance` -> `type: enhancement` -> `enhancement` |
-| `refactor` / `chore` / `build` / `ci` | `type: maintenance` -> `maintenance` -> `chore` |
-| `test` | `type: maintenance` -> `tests` -> `test` |
-| breaking change | `type: breaking` -> `breaking-change` -> `breaking` |
-| dependency bump | `type: dependencies` -> `dependencies` -> `deps` |
-| security | `type: security` -> `security` |
-| priority | `priority: <level>` -> `<level> priority` -> `<level>` |
-| blocked | `status: blocked` -> `blocked` |
-| duplicate | `status: duplicate` -> `duplicate` |
+| Intent                                | Candidate chain                                        |
+| ------------------------------------- | ------------------------------------------------------ |
+| `feat`                                | `type: enhancement` -> `enhancement` -> `feature`      |
+| `fix`                                 | `type: bug` -> `bug`                                   |
+| `docs`                                | `type: documentation` -> `documentation` -> `docs`     |
+| `perf`                                | `performance` -> `type: enhancement` -> `enhancement`  |
+| `refactor` / `chore` / `build` / `ci` | `type: maintenance` -> `maintenance` -> `chore`        |
+| `test`                                | `type: maintenance` -> `tests` -> `test`               |
+| breaking change                       | `type: breaking` -> `breaking-change` -> `breaking`    |
+| dependency bump                       | `type: dependencies` -> `dependencies` -> `deps`       |
+| security                              | `type: security` -> `security`                         |
+| priority                              | `priority: <level>` -> `<level> priority` -> `<level>` |
+| blocked                               | `status: blocked` -> `blocked`                         |
+| duplicate                             | `status: duplicate` -> `duplicate`                     |
 
 - Whole chain missing -> drop that label and say so in the output. Never `gh label create`
 - Exactly one `type: *` label per issue. Pick the dominant type, never two
