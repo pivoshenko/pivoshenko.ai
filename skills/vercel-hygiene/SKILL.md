@@ -27,7 +27,7 @@ Each Vercel project builds from Root Directory `<name>/site`, with install `pnpm
 
 Shared foundation: `ui/` in the same monorepo, still named `pivoshenko.ui`, consumed as `workspace:*`. Config and chrome live there - `baseNextConfig`, `<SiteLayout>`, tokens - so a fix there lands in the same commit as the sites and deploys with them; there is no tag bump. Prefer shared fixes over per-site duplication.
 
-Mind the two path shapes: sites _import_ `pivoshenko.ui/next/config`, but on disk that file is `ui/ui/next/config.ts` (the package export strips the leading `ui/`). Grep the disk path; a grep of the import path finds nothing and reads as "no shared headers" when the opposite is true.
+Sites import `pivoshenko.ui/next/config`, which is `ui/next/config.ts` on disk. Grep that file for the shared headers before judging a site to have none.
 
 Monorepo missing locally -> run the MCP-side checks anyway, mark the code-side ones `skipped (no local repo)`, and name them. Never infer a code-side verdict from the dashboard.
 
@@ -39,7 +39,7 @@ First, `mcp__vercel__list_projects` on team `pivoshenko`: any project not in the
 
 ### 1. Security Headers
 
-- Check: the shared source first - `grep -n headers ui/ui/next/config.ts` - then per site, `grep -n headers <site>/site/vercel.json <site>/site/next.config.ts` and `ls <site>/site/middleware.ts`
+- Check: the shared source first - `grep -n headers ui/next/config.ts` - then per site, `grep -n headers <site>/site/vercel.json <site>/site/next.config.ts` and `ls <site>/site/middleware.ts`
 - Optimal: `headers()` defined once in `baseNextConfig`, inherited by all 5
 - A site may narrow the shared set in its own `next.config.ts`, but only by awaiting `baseNextConfig.headers?.()` and filtering - that keeps one source of truth and makes the exception visible. `pivoshenko.startpage` does this for `X-Frame-Options` (it's meant to be framed). A site that _redefines_ headers from scratch, or sets them in `vercel.json`, = **attention**: it silently stops inheriting later additions
 - Absent from the shared config -> **action**, one fix for all 5. Minimum set:
@@ -120,7 +120,7 @@ Collapse to `all 5` only when all five genuinely share a verdict - a collapsed r
 
 Actions are derived from what the sweep found, not from a fixed list. The recurring ones:
 
-- **Security headers** - add or extend `headers()` in `ui/ui/next/config.ts`; the sites inherit it in the same commit. Additive, no runtime change; takes effect on next deploy. Validate CSP per site before adding it. A site that needs less than the shared set filters it in its own `next.config.ts` rather than opting out
+- **Security headers** - add or extend `headers()` in `ui/next/config.ts`; the sites inherit it in the same commit. Additive, no runtime change; takes effect on next deploy. Validate CSP per site before adding it. A site that needs less than the shared set filters it in its own `next.config.ts` rather than opting out
 - **Speed Insights / Analytics coverage** - add the dep, import the component in `app/layout.tsx`, pass via `afterShell` to `<SiteLayout>`. Mirror whichever site already has it
 - **Node pin** - tighten `engines.node` to the running major in the root `package.json`. Locks the major in source; a later platform default bump then needs a deliberate edit. Don't add `nodeVersion` to `vercel.json`
 - **Cache header on a dynamic route** - add `Cache-Control` with `stale-while-revalidate`. **Stale content for the max-age window** - confirm the freshness budget for that route first
