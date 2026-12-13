@@ -84,7 +84,7 @@ Why this matters: `SKILL.md` is loaded in full every time the skill triggers, wh
 
 Link a reference the way the existing skills do - `Full table -> [references/callouts.md](references/callouts.md)` - so the agent knows what it will get before spending a read.
 
-This repository is a read-only mirror of the maintainer's private monorepo, where every change lands before it syncs here. CI runs there: it lints this catalog and scans for leaked secrets on every change, and deploys `ai.pivoshenko.dev` from release tags.
+This repository is a read-only mirror of the maintainer's private monorepository, where every change lands before it syncs here. CI runs there: it lints this catalog and scans for leaked secrets on every change, and deploys `ai.pivoshenko.dev` from release tags.
 
 1. Fork the repository and clone your fork locally
 2. Create a branch using the naming pattern described below
@@ -151,7 +151,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 feat(skills): add the git-issue-triage skill
 fix(plugins): pin the marketplace branch
-feat(mcps): add the linear server
+feat(mcps): add the grafana server
 docs(instructions): keep contributor commands out of README and AGENTS
 ```
 

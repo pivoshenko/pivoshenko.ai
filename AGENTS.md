@@ -36,7 +36,7 @@ One Markdown file per rule under `instructions/`, same frontmatter shape minus t
 
 ### MCPs
 
-One JSON file per server under `mcps/`, each a bare `{"mcpServers": {...}}` block. Secrets are Kasetto placeholders (`${kst_github_token}`), never literals.
+One JSON file per server under `mcps/`, each a bare `{"mcpServers": {...}}` block. Secrets are Kasetto placeholders (`${kst_vercel_token}`), never literals.
 
 The site derives a transport (`http` when the server has a `url`, else `stdio`), a target, and the placeholder names from each definition, and shows the raw file verbatim. Because the secrets are placeholders, publishing the file verbatim is safe - a literal would leak.
 

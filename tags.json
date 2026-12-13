@@ -279,10 +279,6 @@
     ]
   },
   "mcps": {
-    "github": [
-      "git",
-      "github"
-    ],
     "vercel": [
       "vercel",
       "deploy"
@@ -300,14 +296,6 @@
     ],
     "grafana": [
       "observability"
-    ],
-    "linear": [
-      "linear",
-      "pm"
-    ],
-    "superlogical": [
-      "rex",
-      "docs"
     ]
   }
 }

@@ -1,4 +1,3 @@
-# the private monorepo only: the public mirror has no site/
 mod? site
 
 default:

@@ -13,23 +13,23 @@ Read-only sweep -> per-site report (ok / attention / action) -> confirm -> apply
 
 ## Sites
 
-Team `pivoshenko`. All sites live in one private monorepo, `pivoshenko/pivoshenko.core`, checked out at `~/Development/sources/pivoshenko.core`; each site's app lives in `<name>/site/`. Every path in the checks below is relative to that monorepo root.
+Team `pivoshenko`. All sites live in one private monorepository, `pivoshenko/pivoshenko.core`, checked out at `~/Development/sources/pivoshenko.core`; each site's app lives in `<name>/site/`. Every path in the checks below is relative to that monorepository root.
 
 | Project                 | Site Dir          | Domain                                 |
 | ----------------------- | ----------------- | -------------------------------------- |
-| `pivoshenko-dev`        | `dev/site`        | `pivoshenko.dev`, `www.pivoshenko.dev` |
+| `pivoshenko-home`       | `home/site`       | `pivoshenko.dev`, `www.pivoshenko.dev` |
 | `pivoshenko-ai`         | `ai/site`         | `ai.pivoshenko.dev`                    |
 | `pivoshenko-theme`      | `theme/site`      | `theme.pivoshenko.dev`                 |
 | `pivoshenko-startpage`  | `startpage/site`  | `startpage.pivoshenko.dev`             |
 | `pivoshenko-wallpapers` | `wallpapers/site` | `wallpapers.pivoshenko.dev`            |
 
-Each Vercel project builds from Root Directory `<name>/site`, with install `pnpm install --frozen-lockfile`, build `pnpm build`, and "affected projects" skipping on (`enableAffectedProjectsDeployments`). Each site's `vercel.json` turns git deploys on `main` off, so production ships only from a release tag through the monorepo's `deploy-<name>.yaml` (`npx vercel deploy --prod` with `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_<NAME>_PROJECT_ID`); production deployments that are not from a tag, and deploy hooks, are drift. `ai`, `theme` and `wallpapers` read their content from their own unit folder in the monorepo.
+Each Vercel project builds from Root Directory `<name>/site`, with install `pnpm install --frozen-lockfile`, build `pnpm build`, and "affected projects" skipping on (`enableAffectedProjectsDeployments`). Each site's `vercel.json` turns git deploys on `main` off, so production ships only from a release tag through the monorepository's `deploy-<name>.yaml` (`npx vercel deploy --prod` with `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_<NAME>_PROJECT_ID`); production deployments that are not from a tag, and deploy hooks, are drift. `ai`, `theme` and `wallpapers` read their content from their own unit folder in the monorepository.
 
-Shared foundation: `ui/` in the same monorepo, still named `pivoshenko.ui`, consumed as `workspace:*`. Config and chrome live there - `baseNextConfig`, `<SiteLayout>`, tokens - so a fix there lands in the same commit as the sites and deploys with them; there is no tag bump. Prefer shared fixes over per-site duplication.
+Shared foundation: `ui/` in the same monorepository, still named `pivoshenko.ui`, consumed as `workspace:*`. Config and chrome live there - `baseNextConfig`, `<SiteLayout>`, tokens - so a fix there lands in the same commit as the sites and deploys with them; there is no tag bump. Prefer shared fixes over per-site duplication.
 
 Sites import `pivoshenko.ui/next/config`, which is `ui/next/config.ts` on disk. Grep that file for the shared headers before judging a site to have none.
 
-Monorepo missing locally -> run the MCP-side checks anyway, mark the code-side ones `skipped (no local repo)`, and name them. Never infer a code-side verdict from the dashboard.
+Monorepository missing locally -> run the MCP-side checks anyway, mark the code-side ones `skipped (no local repo)`, and name them. Never infer a code-side verdict from the dashboard.
 
 ## Sweep (Read-Only)
 
@@ -70,7 +70,7 @@ First, `mcp__vercel__list_projects` on team `pivoshenko`: any project not in the
 
 ### 4. Node Version
 
-- Check: `grep -A2 '"engines"' package.json` and `grep packageManager package.json` at the monorepo root (sites no longer declare either; `grep -A2 '"engines"' */site/package.json` should find nothing); `mcp__vercel__get_project` for the dashboard's Node version
+- Check: `grep -A2 '"engines"' package.json` and `grep packageManager package.json` at the monorepository root (sites no longer declare either; `grep -A2 '"engines"' */site/package.json` should find nothing); `mcp__vercel__get_project` for the dashboard's Node version
 - Optimal: root `engines.node` pins the same major the dashboard runs, in source. Vercel reads `engines.node` and it overrides the dashboard setting, so the repo is where the pin belongs
 - Open lower bound (`>=N`) while the dashboard runs a newer major = **attention**: it builds fine today and silently floats on the next platform bump
 
@@ -96,7 +96,7 @@ First, `mcp__vercel__list_projects` on team `pivoshenko`: any project not in the
 ### 8. Env Var Hygiene
 
 - Check: `ls <site>/site/.env*`; `grep -rn 'process.env\.' <site>/site --include=*.ts --include=*.tsx`; `grep -rn 'env' <site>/site/vercel.json`; `mcp__vercel__get_project` for dashboard env vars
-- Optimal: no secrets in `vercel.json`, no committed `.env`, and every `process.env.*` read in source has a matching dashboard var. Currently the projects define no env vars; the deploy credentials live in the monorepo's GitHub secrets, not in Vercel env
+- Optimal: no secrets in `vercel.json`, no committed `.env`, and every `process.env.*` read in source has a matching dashboard var. Currently the projects define no env vars; the deploy credentials live in the monorepository's GitHub secrets, not in Vercel env
 - Source reads a var the dashboard doesn't define = **action** (undefined at build, usually a silent empty string rather than a crash). Dashboard defines a var no source reads = **attention** (dead config, or a leftover from a removed integration)
 
 ### 9. Domains / Redirects

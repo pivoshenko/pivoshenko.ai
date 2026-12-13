@@ -44,7 +44,6 @@ skills:
 mcps:
   - source: https://github.com/pivoshenko/pivoshenko.ai
     mcps:
-      - github
       - vercel
       - cloudflare
       - logfire
@@ -52,5 +51,7 @@ mcps:
       - kaggle
       - ihroteka
       - motherduck
-      - linear
-      - superlogical
+    secrets:
+      - kst_vercel_token
+      - kst_kaggle_token
+      - kst_ihroteka_token

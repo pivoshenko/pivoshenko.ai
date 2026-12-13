@@ -18,9 +18,9 @@ The docs checked into the repo you are working in, never `~/.claude/CLAUDE.md`. 
 - `CONTRIBUTING.md` - the contributor's high-level page and the only home of developer commands: requirements, setup, a short command table, commit and branch rules, the pre-PR gate. Detail goes to `docs/`: CI/CD workflows and jobs, tag schemes, release mechanics, long per-recipe explanations
 - `SECURITY.md` and `CHANGELOG.md` - not hand-maintained. Leave both alone; the changelog is generated from commits at release time
 - `docs/` - the long form of each topic, one file per topic -> **Layout**
-- Any other project documentation present - ADRs, package-level READMEs in a monorepo
+- Any other project documentation present - ADRs, package-level READMEs in a monorepository
 
-**README and AGENTS hold nothing for contributors.** No requirements, dev setup, command or recipe tables, how-to-run, test, or release steps: they link to `CONTRIBUTING.md` for those and to `docs/` for the long form. A README is written for the user of what the repo ships, so an end user's install and usage of a published tool stays in it. The same holds for a unit's README and AGENTS in a monorepo, which point at the root `CONTRIBUTING.md`.
+**README and AGENTS hold nothing for contributors.** No requirements, dev setup, command or recipe tables, how-to-run, test, or release steps: they link to `CONTRIBUTING.md` for those and to `docs/` for the long form. A README is written for the user of what the repo ships, so an end user's install and usage of a published tool stays in it. The same holds for a unit's README and AGENTS in a monorepository, which point at the root `CONTRIBUTING.md`.
 
 Route each correction to the file that owns it instead of repeating it everywhere: overview and layout -> README, agent conventions -> `AGENTS.md`, setup, commands and contributor workflow -> `CONTRIBUTING.md`, deployment -> `docs/deployment/`, architecture -> `docs/architecture/`. One change can make several of them wrong at once, but only edit the ones that actually are.
 
