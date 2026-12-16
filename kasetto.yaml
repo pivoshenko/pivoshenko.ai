@@ -37,6 +37,11 @@ skills:
     skills:
       - emil-design-eng
 
+  - source: https://github.com/Leonxlnx/taste-skill
+    sub-dir: skills
+    skills:
+      - taste-skill
+
   - source: https://github.com/pydantic/skills
     sub-dir: skills
     skills:
