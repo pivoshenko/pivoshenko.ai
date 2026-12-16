@@ -32,6 +32,11 @@ skills:
     skills:
       - building-components
 
+  - source: https://github.com/emilkowalski/skills
+    sub-dir: skills
+    skills:
+      - emil-design-eng
+
   - source: https://github.com/pydantic/skills
     sub-dir: skills
     skills:
