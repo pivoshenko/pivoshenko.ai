@@ -2,7 +2,7 @@
 name: Pstack Workflow
 description: "Guardrail against leaving pstack unused: its skills load only from a slash command, so nothing reaches for them unprompted."
 tags: [meta, workflow]
-updated_at: 2026-12-05
+updated_at: 2026-12-24
 ---
 
 # Pstack Workflow
@@ -21,6 +21,7 @@ Read `pstack/docs/harness/claude-code.md` next to it once per session first. It 
 
 | Task                                                                                        | Skill                                         |
 | ------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| A non-trivial feature or fix                                                                | `poteto-mode`                                 |
 | A list of independent tasks                                                                 | `swarm`, slice shape, launched without asking |
 | A novel design or artifact where one attempt would lock in the wrong shape                  | `arena`                                       |
 | Writing or editing prose a person reads: README, docs, PR body, commit message, issue, post | `unslop`                                      |
