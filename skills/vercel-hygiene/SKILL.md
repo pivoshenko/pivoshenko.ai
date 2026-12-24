@@ -2,7 +2,7 @@
 name: vercel-hygiene
 description: Audit and harden the 5 pivoshenko brand sites on Vercel (pivoshenko.dev, pivoshenko.ai, pivoshenko.theme, pivoshenko.startpage, pivoshenko.wallpapers), team `pivoshenko`. Read-only sweep -> per-site report (ok/attention/action) -> confirmed fixes. Emphasizes security headers and analytics coverage. Use when the user says "audit vercel", "check vercel hygiene", "harden the sites", "vercel security", "check analytics coverage", "vercel health check", or wants a periodic once-over of the Vercel setup. Delegates perf/cost -> `vercel-optimize`, CLI ops and deployments -> `vercel-cli` (or the `mcp__vercel__create_deployment` tool).
 tags: [vercel, nextjs, deploy]
-updated_at: 2026-11-22
+updated_at: 2026-12-24
 ---
 
 # Vercel Hygiene
@@ -23,7 +23,7 @@ Team `pivoshenko`. All sites live in one private monorepository, `pivoshenko/piv
 | `pivoshenko-startpage`  | `startpage/site`  | `startpage.pivoshenko.dev`             |
 | `pivoshenko-wallpapers` | `wallpapers/site` | `wallpapers.pivoshenko.dev`            |
 
-Each Vercel project builds from Root Directory `<name>/site`, with install `pnpm install --frozen-lockfile`, build `pnpm build`, and "affected projects" skipping on (`enableAffectedProjectsDeployments`). Each site's `vercel.json` turns git deploys on `main` off, so production ships only from a release tag through the monorepository's `deploy-<name>.yaml` (`npx vercel deploy --prod` with `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_<NAME>_PROJECT_ID`); production deployments that are not from a tag, and deploy hooks, are drift. `ai`, `theme` and `wallpapers` read their content from their own unit folder in the monorepository.
+Each Vercel project builds from Root Directory `<name>/site`, with install `pnpm install --frozen-lockfile`, build `pnpm build`, and "affected projects" skipping on (`enableAffectedProjectsDeployments`). Each site's `vercel.json` turns git deploys on `main` off, so production ships only from a release tag through the monorepository's `deploy-<name>-site.yaml` (`npx vercel deploy --prod` with `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_<NAME>_PROJECT_ID`); production deployments that are not from a tag, and deploy hooks, are drift. `ai`, `theme` and `wallpapers` read their content from their own unit folder in the monorepository.
 
 Shared foundation: `ui/` in the same monorepository, still named `pivoshenko.ui`, consumed as `workspace:*`. Config and chrome live there - `baseNextConfig`, `<SiteLayout>`, tokens - so a fix there lands in the same commit as the sites and deploys with them; there is no tag bump. Prefer shared fixes over per-site duplication.
 
