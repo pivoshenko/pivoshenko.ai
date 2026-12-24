@@ -287,10 +287,6 @@
       "vercel",
       "deploy"
     ],
-    "motherduck": [
-      "data",
-      "sql"
-    ],
     "cloudflare": [
       "cloudflare"
     ],

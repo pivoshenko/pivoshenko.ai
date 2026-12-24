@@ -60,7 +60,6 @@ mcps:
       - grafana
       - kaggle
       - ihroteka
-      - motherduck
     secrets:
       - kst_vercel_token
       - kst_kaggle_token
