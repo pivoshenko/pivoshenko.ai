@@ -1,0 +1,47 @@
+---
+name: land
+description: >-
+  Take finished work on `main` all the way to production in one run - review, verify, local gate,
+  commit, push, CI, release of the touched units, deploy, smoke test, one report. Use when the user
+  says "ship", "ship it", "ship this", "land this", "/land", "release and deploy", "commit push
+  release deploy", "get this live", or otherwise wants finished work in production. Boundary: "commit"
+  or "ship this locally" alone is `git-commit`'s; a request for a pull request or a review by someone
+  else is `git-pr-create`'s. Runs every step without asking for confirmation and stops at the first
+  one that fails.
+tags: [git, deploy]
+updated_at: 2026-12-24
+---
+
+# Land
+
+Finished work on `main` -> live. No confirm between steps. A step fails and you cannot fix its cause -> stop there and go to **Report**.
+
+## Flow
+
+1. Scope. Parallel: `git status`, `git branch --show-current`, `git diff HEAD`, `git log origin/main..HEAD --oneline`
+   - Not on the default branch -> stop, ask whether to merge it first. Why -> releases are cut from `main`
+   - Edits another session is still making -> leave them out of every step below
+   - Nothing to commit and nothing unpushed -> skip to step 7. Why -> pushed work can still be unreleased
+2. Find the ship path before changing anything: a release script or `just` recipe, then `docs/deployment/`, then `CONTRIBUTING.md`. Note the units the diff touches, the release and deploy commands, and the live URL. Two sources disagree -> the script wins; name the stale one in the report
+3. Review: run `/code-review medium --fix` through the `Skill` tool. Docs-only or content-only diff -> skip. Why before verify -> its fixes need verifying too
+4. Verify: run the repository's verify skill (`.claude/skills/verify-*`) on what changed. None -> run the app or the command yourself. UI changed -> desktop and 375px screenshots, per the `ui-verification` instruction
+5. Gate: `just check`, or the repository's own lint, type and test commands. Red -> fix the cause and rerun
+6. Commit through `git-commit`, then `git pull --rebase` and `git push origin main`
+   - The rebase brought in commits -> rerun the gate before pushing
+   - Push rejected -> pull, gate and push once more, then stop. Never force
+7. CI: workflows ran on the push -> `gh run watch <id> --exit-status`. None ran, or they are turned off -> the local gate is the gate. Never enable or dispatch a workflow the user turned off
+8. Release only the touched units, with the command from step 2. No release path -> stop here and say so
+9. Deploy the versions just released. A migration or a unit order in the docs -> follow it
+10. Smoke test the live target: it answers, it reports the new version, and the changed behavior is there. Why -> a green deploy job proves that the upload finished, not that the change works
+    - UI changed -> open the live page and look at it, in Claude in Chrome when it needs the user's sign-in, headless otherwise. Only look: no form submits or data changes on production
+    - Broken -> stop, and put the documented rollback command in the report. Do not roll back unasked unless the docs say to
+
+## Report
+
+Report once, at the end:
+
+- Commits pushed, versions released, the live URL, and the smoke test result
+- What review and verify found and fixed, with screenshot paths for UI
+- Steps skipped or failed, each with its reason. Never call it live without step 10
+- Work left over -> write what remains, the decisions made and the next step to `~/.claude/handoffs/<repository>.md`, at most 30 lines, and give the path. Why outside the tree -> it never gets committed
+- Feature finished -> suggest `/clear` before the next one. Why -> every later prompt re-reads this whole session

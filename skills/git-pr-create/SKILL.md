@@ -3,14 +3,15 @@ name: git-pr-create
 description: >-
   Open a GitHub pull request for the current branch using `gh` - conventional title,
   repo-template-aware body, auto-derived labels, push if needed. Use for every PR-creation request
-  however casual: "create/open/raise a PR", "PR this", "send PR", "/git-pr-create", "ship this", "ship
-  it", "send for review", "ready for review", "publish this branch", or whenever the user signals work
-  on a feature branch should leave their machine. A raw `gh pr create` skips the push, label
-  derivation, title format, and safety rules this skill owns. Boundary with `git-commit`: an
-  explicitly local framing ("commit this", "save my work", "ship this locally") stops at a commit.
+  however casual: "create/open/raise a PR", "PR this", "send PR", "/git-pr-create", "send for
+  review", "ready for review", "publish this branch", or whenever the user signals work on a feature
+  branch should go up for review. A raw `gh pr create` skips the push, label derivation, title format,
+  and safety rules this skill owns. Boundary: "ship it" / "ship this" means `main` to production, which
+  is `land`'s flow; an explicitly local framing ("commit this", "save my work", "ship this locally")
+  stops at a commit, which is `git-commit`'s.
   Pushes the branch and opens the PR immediately without asking for confirmation.
 tags: [git, github]
-updated_at: 2026-09-25
+updated_at: 2026-12-24
 ---
 
 # Git PR Create
