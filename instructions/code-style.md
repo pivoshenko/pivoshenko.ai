@@ -2,14 +2,18 @@
 name: Code Style
 description: "Guardrail on code style."
 tags: [meta, style]
-updated_at: 2026-09-19
+updated_at: 2026-12-24
 ---
 
 # Code Style
 
 ## Comments
 
-**Comment only what the code cannot say itself.** A comment earns its place by explaining why, a constraint, a non-obvious consequence, or a workaround with its reason. Restating what the next line already says is noise - delete it rather than rewording it. This covers docstrings and doc comments too: a docstring that only re-spells the function name and its typed parameters adds nothing, so leave it out and write one where the contract, the failure modes, or the units are not evident from the signature. The same applies to high-level and section comments - a `== Group ==` label over code that is already obviously one group is decoration.
+**Write no comment by default. Add one only when it is critical, and keep it to one line.** A comment is critical when a reader without it would break the code: a hidden constraint, a non-obvious consequence, or a workaround with its reason. Everything else is noise, so delete it rather than rewording it. That covers a comment that restates the next line, explains a name, or labels code that is already obviously one group.
+
+When the reason does not fit on one line, shorten it, make the code say it with a better name or a smaller function, or move it to the docs or the commit message. Never stack several one-line comments to get around the limit. Directives a tool reads, such as `# noqa` or `// @ts-expect-error`, and license headers are exempt.
+
+Docstrings and doc comments follow the same bar but may run longer than one line. Write one only where the contract, the failure modes, or the units are not evident from the signature.
 
 When editing existing code, do not add commentary narrating the change or its history - the diff and the commit message carry that.
 
