@@ -24,7 +24,7 @@ The content is the product. The site is a viewer for it, and it is not in this r
 
 One directory per skill under `skills/`, each with a `SKILL.md` and optional `references/`, `scripts/`, `assets/`, `preview/` subdirectories. `SKILL.md` holds instructions only - any artifact an agent copies out or matches its output against (body template, report format, worker brief, task shape) belongs in `references/` and is linked by relative path, because `SKILL.md` loads in full on every trigger while a reference is read only when its step runs. The rule is in `CONTRIBUTING.md`. The `SKILL.md` frontmatter is the contract the site and Kasetto both read, enforced by `scripts/lint_skills.py` (part of `just lint`) - copy its shape from an existing skill:
 
-- `description` is a routing document, not a summary - it must enumerate the literal phrases that should trigger the skill, and name the boundary against any neighbouring skill it could be confused with
+- `description` is a routing document, not a summary - one sentence on what the skill does, the four to six phrases most likely to trigger it, and the boundary against any neighbouring skill. It loads in every session, so keep it under about 70 tokens and leave the steps to the body
 - `tags` drives the site's filter UI; local skills use frontmatter tags, external ones fall back to the `skills` (per slug) and `sources` (per repository) tables in `tags.json`, and local MCPs take theirs from its `mcps` table. The site reads `tags.json` at build, and `just lint` warns when an external skill named in `kasetto.yaml` matches neither table - it would otherwise render as a card with no chips and be unreachable by any filter
 - `updated_at` is the site's primary sort key, newest first
 
