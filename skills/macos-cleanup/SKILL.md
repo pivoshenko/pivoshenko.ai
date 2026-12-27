@@ -1,68 +1,50 @@
 ---
 name: macos-cleanup
-description: Deep-clean macOS - user/system junk (caches, logs, trash, iOS backups), leftovers from deleted apps, dev-tool junk (brew, docker, Xcode, npm/pnpm/uv/cargo caches, stale node_modules), disk-space breakdown + login-items audit. Use when the user says "clean my mac", "free up disk space", "disk is full", "what's eating my storage", "remove app leftovers", or any macOS storage/cleanup complaint. Health checks, updates, tune-up ("optimize/maintain my mac") -> macos-maintenance instead. Always scans read-only first, reports sizes, deletes only after explicit per-category confirmation.
+description: Find what deleted apps and tools left behind on a Mac, and clear junk with Mole, after asking. Use for "clean my mac", "disk is full", "free up disk space", "remove app leftovers", "leftover configs", "clean up my dotfolders".
 tags: [macos, cleanup]
-updated_at: 2026-09-13
+updated_at: 2026-12-27
 ---
 
 # macOS Cleanup
 
-Deep-clean: junk + app leftovers + dev junk + space/startup audit. Destructive territory -> scan (read-only) -> sized report -> confirm -> delete -> verify freed. Never delete during scan.
+Mole clears the junk. This skill finds the leftovers that Mole does not look for, and proves whose they were.
 
 ## Flow
 
-1. **Scan**: `bash scripts/scan.sh`. Read-only, deletes nothing. Sized report -> stdout, raw lists -> `/tmp/macos-cleanup-scan.*/` (path printed). `du` over `~/Library` = takes a minute+, warn user up front
-2. **Cross-ref leftovers**: `installed.txt` (app bundle ids + cask/formula names) vs candidates (`app-support.txt`, `containers.txt`, `preferences.txt`, `caches.txt`, `saved-state.txt`, LaunchAgents). Matching rules below. Flag only what you can name the dead app for
-3. **Report**: table per category - item · size · verdict (`safe` = regenerable / `risky` = judgment call / `skip` + why). Lead with total reclaimable + current disk free
-4. **Confirm**: `AskUserQuestion`, multiSelect across categories. Anything >1 GB or non-regenerable (iOS backups, go modcache, simulator runtimes, Xcode DeviceSupport) -> its own option, never bundled into a category
-5. **Clean**: only what was confirmed, commands below. Leftovers + launch agents -> Finder Trash (recoverable). Pure caches -> `rm` fine
-6. **Verify**: `df -h /` before vs after -> "freed X GB". List skipped + why. `df` unchanged -> likely APFS purgeable / TM local snapshots; report `tmutil listlocalsnapshots /`, thinning is automatic, `tmutil deletelocalsnapshots <date>` only on explicit ask
+1. Scan, read-only and in parallel. A Mole preview can take minutes, so run both in the background:
+   - `python3 <skill-dir>/scripts/leftovers.py`
+   - `mo clean --dry-run`
+   - `mo purge --dry-run`, for old build folders
+   - `df -h /System/Volumes/Data`
 
-## Categories
+   `mo` missing -> offer `brew install mole`, and go on with the leftovers
 
-### User/System Junk (Mostly Safe)
+2. Judge every leftover candidate, as below
+3. Report the free space, then Mole's totals by group, then a leftovers table: path, size, last change, former owner, evidence, verdict. Leave out nothing that was flagged
+4. Ask with `AskUserQuestion`, multiSelect. Leftovers, junk, and build folders are separate options, and so is anything over 1 GB or that cannot be rebuilt
+5. Remove what was confirmed:
+   - Leftovers go to the Trash, never `rm`: `osascript -e 'tell app "Finder" to delete POSIX file "<absolute path>"'`
+   - A login item -> `launchctl bootout gui/$(id -u)/<label>` first, then its file to the Trash
+   - Junk -> `mo clean`. It takes everything in its preview, so protect what the user wants to keep with `mo clean --whitelist` first
+   - Build folders -> the user runs `mo purge` and picks them, or names the ones to delete
+6. Compare `df` with step 1. Little changed -> the Trash is not empty yet, or `tmutil listlocalsnapshots /` still holds the space
 
-- `~/Library/Caches/*` - per-entry, not wholesale. Skip entries of currently running apps (`pgrep -if <name>`) or tell user to quit them
-- `~/Library/Logs`, CrashReporter, QuickLook thumbnails, `~/Library/HTTPStorages` - regenerable
-- Trash: `osascript -e 'tell app "Finder" to empty trash'` (handles locked files)
-- Mail Downloads cache - safe; Mail data itself off-limits
-- iOS device backups (`~/Library/Application Support/MobileSync/Backup`) - **user data, not regenerable**. Individual confirm, state device + date per backup (`ls -lt`)
+## Judge a Leftover
 
-### App Leftovers (Risky - Be Conservative)
+The script lists names that match no installed app, package, or command. That is a hint, not proof:
 
-Locations: Application Support, Caches, Preferences, Containers, Saved Application State, LaunchAgents, Logs, HTTPStorages.
-
-Matching rules:
-
-- Flag only when owner identifiable AND definitively gone: bundle id / vendor name absent from `installed.txt`, no running process, not a CLI tool
-- Verify, don't assume - grep `installed.txt` for every candidate before the verdict. Name familiarity ≠ installed (`Code` = VS Code, not Codex; an app being famous doesn't mean it's present)
-- Never flag: `com.apple.*`, `group.*`, anything matching an installed app/cask/formula, vendor-shared dirs while any of that vendor's apps remain (e.g. `Google`, `JetBrains`, `Microsoft`)
-- Unsure who owns it -> skip + say so. Missed leftover >> deleted-wrong-thing
-- Removal -> Trash: `osascript -e 'tell app "Finder" to delete POSIX file "<abs path>"'`
-
-### Dev Junk
-
-- brew: `brew cleanup --prune=all && brew autoremove`
-- docker (daemon must run): `docker system prune -f`. Never `--volumes` unless user explicitly says volumes
-- Xcode: `rm -rf ~/Library/Developer/Xcode/DerivedData`; `xcrun simctl delete unavailable`; old iOS DeviceSupport = risky (re-fetch needs the device)
-- Caches: `pnpm store prune` · `npm cache clean --force` · `pip cache purge` · `uv cache clean` (safe, next install re-downloads; location from `uv cache dir` - often `~/.cache/uv`, not `~/Library/Caches`) · cargo registry `rm -rf ~/.cargo/registry/{cache,src}` (lockfiles re-fetch) · `go clean -modcache` = risky, slow re-download
-- XDG `~/.cache/*` (rod, huggingface, etc.): tool caches, mostly regenerable - but identify the owner per entry, same skip-if-unsure rule as leftovers
-- pyenv: superseded patch versions (3.13.9 next to 3.13.10) -> `pyenv uninstall <old>`. Check `pyenv version` first - never remove the active one
-- Sparkle `PersistentDownloads` (old app-update packages under `~/Library/Caches/<app>/org.sparkle-project.Sparkle/`) - safe, apps re-download pending updates
-- Stale build dirs (`projects.txt`): only projects untouched 30+ days. Regenerable via install/build (`.next` via next build). >500 MB -> per-project confirm. Never touch a repo's tracked files - `node_modules`/`.venv`/`target`/`.next` only
-
-### Optimization / Space Report
-
-- Biggest dirs from scan -> short "what's eating the disk" breakdown
-- Login items + LaunchAgents/Daemons: flag dead ones (binary or app in `ProgramArguments` no longer exists). Removal = `launchctl bootout gui/$(id -u)/<label>` + plist -> Trash, per-item confirm. Live but unwanted -> report only, let user decide
-- No perf snake-oil: no `purge`, no "free RAM", no repair-permissions theater. Real wins = disk space + fewer startup items
+1. Name the owner, from the bundle identifier, the files inside, or a search. Unknown -> `ask`
+2. Look for it under other names: `mdfind "kMDItemCFBundleIdentifier == '<id>'"`, `brew list`, `command -v`, and package managers such as npm, pnpm, uv, and cargo
+3. Check that nothing uses it: a running process, a recent change, a project or shell config that names it, or a library inside another app
+4. Look inside before the verdict:
+   - `gone` - the owner is known, missing, and nothing uses it
+   - `ask` - the owner is unclear, or the folder holds work, keys, sessions, or a browser profile. Say what is in it
+   - `keep` - in use, part of macOS, or shared by a vendor whose other apps are installed
 
 ## Rules
 
-- Scan phase = read-only. Delete only what the user confirmed this session, nothing more
-- Never touch: Documents/Desktop/Photos/iCloud Drive, `~/Library/Keychains`, `~/.ssh`, Mail data, browser profiles (their `Caches` ok), dotfiles, any repo's tracked files, `/System` (SIP anyway)
-- No sudo by default. System paths (`/Library/Caches`, `/Library/Logs`, LaunchDaemons) -> report; act only on explicit sudo OK
-- Anything ambiguous -> `skip` verdict + one-line reason in report. User can override
-- Every scanned category shows up in the report - empty/clean ones as "already clean" (e.g. "Trash: empty"), never silently omitted. Omission reads as "not checked"
-- Empty scan (nothing significant) -> say so + stop. Don't invent work
-- Never report a finding this file predicts - the verdict comes from the scan, not from here. Baked-in findings are how an audit skill rots
+- Nothing is removed during the scan, and nothing that the user did not confirm in this session
+- Never touch `~/.ssh`, `~/.gnupg`, keychains, `.env` files, Mail, Photos, iCloud Drive, or a repository's tracked files
+- Files that the user's dotfiles manage are changed there, not here. A symlink into a repository is one of them
+- No `sudo` unless the user agrees. Never prune Docker volumes or delete device backups and simulators without a separate yes
+- Unsure -> `ask`. A missed leftover costs nothing, a wrong delete does
