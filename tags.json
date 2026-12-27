@@ -62,14 +62,6 @@
       "vercel",
       "perf"
     ],
-    "vercel-cli": [
-      "vercel",
-      "deploy"
-    ],
-    "building-components": [
-      "frontend",
-      "design"
-    ],
     "impeccable": [
       "frontend",
       "design"
@@ -84,10 +76,6 @@
     ],
     "cloudflare": [
       "cloudflare"
-    ],
-    "web-perf": [
-      "frontend",
-      "perf"
     ],
     "rust-best-practices": [
       "rust"
@@ -256,18 +244,11 @@
     "vercel-labs/agent-skills": [
       "vercel"
     ],
-    "vercel/vercel": [
-      "vercel"
-    ],
     "vercel/next.js": [
       "nextjs"
     ],
     "mattpocock/skills": [
       "engineering"
-    ],
-    "vercel/components.build": [
-      "vercel",
-      "frontend"
     ],
     "cloudflare/skills": [
       "cloudflare"

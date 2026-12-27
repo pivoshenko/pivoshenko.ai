@@ -17,20 +17,11 @@ skills:
   - source: https://github.com/cloudflare/skills
     skills:
       - cloudflare
-      - web-perf
 
   - source: https://github.com/vercel-labs/agent-skills
     skills:
       - vercel-optimize
       - web-design-guidelines
-
-  - source: https://github.com/vercel/vercel
-    skills:
-      - vercel-cli
-
-  - source: https://github.com/vercel/components.build
-    skills:
-      - building-components
 
   - source: https://github.com/emilkowalski/skills
     sub-dir: skills
