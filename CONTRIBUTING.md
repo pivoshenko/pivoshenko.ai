@@ -149,7 +149,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 **Examples**
 
 ```
-feat(skills): add the git-issue-triage skill
+feat(skills): add the git-issue skill
 fix(plugins): pin the marketplace branch
 feat(mcps): add the grafana server
 docs(instructions): keep contributor commands out of README and AGENTS
