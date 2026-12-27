@@ -2,20 +2,12 @@
 name: Pstack Workflow
 description: "Guardrail against leaving pstack unused: its skills load only from a slash command, so nothing reaches for them unprompted."
 tags: [meta, workflow]
-updated_at: 2026-12-24
+updated_at: 2026-12-27
 ---
 
 # Pstack Workflow
 
 **When a task matches a row below, read that pstack skill and follow it, without waiting for the user to type the command.**
-
-## How to Load One
-
-The `Skill` tool refuses most pstack skills because they set `disable-model-invocation`. Read the file instead:
-
-`~/.claude/plugins/marketplaces/cursor-plugins/pstack/skills/<name>/SKILL.md`
-
-Read `pstack/docs/harness/claude-code.md` next to it once per session first. It maps the Cursor tool and model names in pstack skills to Claude Code. When telling the user to run one, write `/pstack:<name>`.
 
 ## Triggers
 
@@ -30,14 +22,13 @@ Read `pstack/docs/harness/claude-code.md` next to it once per session first. It 
 | User asks for TDD, a failing test, or a regression test                                     | `tdd`                                         |
 | Sizing a diff, or tempted to add an abstraction, layer, or option                           | `principle-laziness-protocol`                 |
 | Multi-step work: a sweep, migration, or run of similar edits                                | `principle-sequence-verifiable-units`         |
+| The user corrects the same kind of mistake twice, or says that agents keep making it        | `correct`                                     |
 | About to declare a task done                                                                | `principle-prove-it-works`                    |
 
 ## Delegation
 
-`swarm` covers one fan-out. Around it:
-
-- Tasks that depend on each other run as waves, one swarm per wave, each planned from what the last one unblocked
-- Two tasks that write one file are one task. Merge them before fanning out
-- A handful of one-line edits stays with you. A brief and a review cost more than the edit
+- Fan out independent tasks without asking. Dependent tasks run in waves, each planned from what the last one unblocked
+- Two tasks that write one file are one task
+- A handful of one-line edits stays with you
 - Each subagent's model and effort come from its role's line in `~/.claude/rules/pstack-models.md`
-- Inside Herdr, `herdr-workflow` decides where workers run instead of the `Agent` tool
+- Inside Herdr, `herdr-workflow` decides where workers run
