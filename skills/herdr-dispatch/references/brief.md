@@ -1,6 +1,6 @@
 # Worker Brief
 
-Fill every `<...>` and keep the closing line for your Herdr. In the app, `<parent>` is the dispatcher's `$HC_TERMINAL_ID`, expanded before sending.
+Fill every `<...>`. `<parent>` is the dispatcher's `$HC_TERMINAL_ID`, expanded before sending.
 
 ```text
 <What to do, concretely: the change, the files, the expected outcome.>
@@ -12,8 +12,7 @@ Scope:
 
 Verify with: <the repository's check command>
 
-App: Write your complete result as Markdown to <absolute result path>. Then run hc send <parent> "<absolute result path>" and nothing else.
-TUI: Write your complete result as Markdown to <absolute result path>. Reply with only that absolute path, nothing else.
+Write your complete result as Markdown to <absolute result path>. Then run hc send <parent> "<absolute result path>" and nothing else.
 
 Report a blocker the same way, with the blocker written in the file.
 ```
