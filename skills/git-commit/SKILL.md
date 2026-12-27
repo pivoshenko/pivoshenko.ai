@@ -1,135 +1,67 @@
 ---
 name: git-commit
-description: >-
-  Run git commit using Angular conventional commit format (header + footer only, no body). Use when the user asks to commit, create a commit, /git-commit, or save changes to git. Also trigger on "snapshot this", "save my work", "check in changes", "wrap up", "ship this locally", or whenever the user finishes a logical unit of work and the tree is dirty. Boundary: this skill owns only the explicitly local framing - bare "ship this" / "ship it" means production, which is `land`'s flow, and "send for review" is `git-pr-create`'s. Stages relevant files and commits immediately without asking for confirmation.
+description: Commit finished work with a conventional header, without asking first. Use for "commit", "save my work", "wrap up", "ship this locally". Plain "ship it" is `ship`'s, and "send for review" is `git-pr-create`'s.
 tags: [git]
-updated_at: 2026-12-24
+updated_at: 2026-12-27
 ---
 
 # Git Commit
 
-Conventional commit. No confirm. No dry-run.
+Commit without asking and without a dry run.
 
 ## Flow
 
-1. Parallel: `git status` + `git diff --staged`
-2. Nothing staged -> stage relevant (paths > `-A`). Something already staged -> commit exactly the stage; mention leftover unstaged paths, don't add them. Never `.env` / creds / secrets
-3. Parallel: `git diff --staged` (if just staged) + `git log --oneline -5`
-4. Read diff -> one commit or many (see **Atomic**) -> write msg
-   - Branch linked to an issue -> add the closing trailer. Read the link with `git config --get branch.$(git branch --show-current).issue`; `git-issue-start` records it there. Why -> the branch name carries no ticket id by default, so this is the only durable link between the work and the tracker
-   - Many commits from one issue -> the trailer goes on the **last** one only. Why -> every commit carrying `Closes #42` is noise on the issue timeline, and GitHub closes on the first merged one regardless
-5. Commit now. Many groups + already mass-staged -> `git restore --staged .` to unstage (modern idiom; `git reset HEAD` also fine), then stage+commit per group. Loop til clean
-6. Print hash + one-liner per commit
+1. In parallel: `git status`, `git diff HEAD`, `git log --oneline -5`, and `git config --get branch.$(git branch --show-current).issue`
+2. Something already staged -> commit exactly that and name what is left. Nothing staged -> stage the finished work by path, never with `-A`. Leave edits that belong to another session, and never stage `.env`, credentials, or secrets
+3. Split by concern. Each commit does one thing and builds on its own. Different types, unrelated areas, or formatting next to a behavior change -> separate commits. A feature and its own tests stay together. Unsure how to group -> ask
+4. Write the header and check its length: `printf %s "<header>" | wc -m`. Over 72 -> fix it before committing
+5. Commit, repeat until the finished work is in, then print each hash and header
 
-## Atomic
-
-Mixed concerns -> split. No mega-commit.
-
-Group by:
-
-- **Type** - `feat` / `fix` / `docs` / `refactor` / `test` never share
-- **Scope** - diff modules/pkgs = diff commits
-- **Logical unit** - one thing per commit. Each builds + tests alone
-
-Split signals:
-
-- > 1 unrelated area
-- Behavior + format/rename mixed (format separate)
-- Summary needs "and" / "also" / "+"
-- Unsure -> ask user how to group
-
-## Msg Format
+## Header
 
 ```
-<header>
-
-<footer>
+<type>(<scope>): <summary>
 ```
 
-`header` required. `footer` optional. **No body, ever.**
+**72 characters at most, all of it.** Too long means one of two things:
 
-If the header can't carry the change, the commit isn't atomic -> split it (see **Atomic**). The "why" lives in the PR body, the issue, or the code comment - not here.
+- The commit does several things -> split it
+- The header lists every detail -> name the one result that matters. `fix(auth): sign out on a fresh install, keep the lock above dialogs and add a csp` is three commits, or `fix(auth): close the session gaps on a fresh install`
 
-### Header
+The rest:
 
-```
-<type>(<scope>): <short summary>
-```
+- Scope is one lowercase noun, the main area touched. Leave it out when the change has no main area
+- Summary is imperative and lowercase, with no trailing period, issue number, or emoji
 
-- Type: `build|chore|ci|docs|feat|fix|perf|refactor|test`
-- Scope: optional. Affected area/module/pkg. Lowercase, kebab/short noun. One scope only - pick the dominant one, else omit
-- Summary: imperative present ("add" not "added"/"adds"), lowercase, no trailing `.`
-- Whole header ≤ 72 chars. Tighter is better; aim ≤ 50 for the summary itself
-- No ticket IDs in header (go in footer). No emoji. No `[WIP]`
+## Type Pick
 
-#### Type Pick
+| Type       | For                                                       |
+| ---------- | --------------------------------------------------------- |
+| `feat`     | A new capability a user can see                           |
+| `fix`      | Broken behavior made right, also by a dependency bump     |
+| `perf`     | Same behavior, measurably faster or lighter               |
+| `refactor` | Same behavior, different code                             |
+| `test`     | Tests for code that already exists                        |
+| `docs`     | Documentation only                                        |
+| `build`    | Dependencies, lockfiles, packaging                        |
+| `ci`       | Pipelines                                                 |
+| `chore`    | Everything else: tooling config, formatting, `.gitignore` |
 
-Pick the most specific. Behavior change > non-behavior. User-visible > internal.
+Two fit -> take the one higher in the table. `feat` raises the minor version, a breaking change the major, and every other type the patch.
 
-SemVer bump column is the canonical mapping used by `cliff.toml` across all repositories. `feat!:` / `BREAKING CHANGE:` footer always -> MAJOR regardless of type.
+## Footer
 
-| Type         | SemVer | Use when                                                 | Examples                                                             |
-| ------------ | ------ | -------------------------------------------------------- | -------------------------------------------------------------------- |
-| **feat**     | MINOR  | New user-visible capability or API                       | new endpoint, new CLI flag, new component, new public function       |
-| **fix**      | PATCH  | Restoring intended behavior after a defect               | crash on null input, wrong calc, regression repair                   |
-| **perf**     | PATCH  | Same behavior, measurably faster / lighter               | cache hot path, drop O(n²) loop, lazy-load                           |
-| **refactor** | PATCH  | Code shape changes; behavior identical                   | rename, extract, inline, move file, dedupe - no API or output change |
-| **test**     | none   | Test files only                                          | add coverage, fix flake, rename test                                 |
-| **docs**     | none   | Docs / comments / `README` / changelog only              | prose edits, JSDoc, ADRs, doc-only typos                             |
-| **build**    | none   | Build system, deps, lockfiles, packaging                 | `package.json` deps, `uv.lock`, Dockerfile, bundler config           |
-| **ci**       | none   | CI/CD pipeline config                                    | GH Actions workflow, release pipeline, branch protection scripts     |
-| **chore**    | none   | Repository maintenance with no code/build/CI/docs effect | `.gitignore`, editor config, tooling configs not tied to build       |
+**No body, ever.** The reason belongs in the pull request, the issue, or the docs. The footer is optional, one blank line below the header:
 
-#### Tiebreakers
+- `BREAKING CHANGE: <what breaks and how to migrate>`, with `!` after the type. Migration unknown -> ask first
+- `DEPRECATED: <what, and what to use instead>`
+- `Closes #<n>` when step 1 returned an issue, or the session is working on one, on the last commit only. `Refs: #<n>` for a link that does not close
 
-- Bug -> `fix` > `refactor` > `chore`
-- Perf -> `perf` > `refactor`
-- New feature ships with its tests -> single `feat` commit. Tests for **existing** code -> `test`
-- README typo -> `docs`. README rewrite that ships new product info -> still `docs` (no code)
-- Bumping a dep that fixes a bug here -> `fix` (your bug) or `build` (just the bump). Pick by user-visible effect
-- Lockfile-only churn from `install` -> `build`. Tooling config like `biome.json` formatting rules -> `chore`. CI workflow YAML -> `ci`
-- Renaming for clarity -> `refactor`. Renaming to land a new API -> part of the `feat`
-- Formatting / whitespace -> separate `chore` commit
-- Revert -> `revert:` prefix, never one of the above (see **Revert**)
+Never add `Co-Authored-By`, "Generated with", or any other tool attribution, unless the user asks.
 
-### Footer
-
-Trailers only. One per line, `Token: value`, after a single blank line below the header. Order: breaking change -> deprecation -> refs.
-
-Allowed tokens:
-
-- `BREAKING CHANGE: <summary>` - exact spelling (Angular spec). Detail + migration steps follow on subsequent lines, ≤ 5 lines
-- `DEPRECATED: <what>` - same shape; include upgrade path. ≤ 5 lines
-- `Fixes #<n>` / `Closes #<n>` / `Resolves #<n>` - issue auto-close. Multiple -> one per line or comma-separated. Auto-filled from `branch.<name>.issue` when set (see Flow step 4)
-- `Refs: #<n>` / `See: <url>` - non-closing references
-
-```
-BREAKING CHANGE: <summary>
-<detail + migration>
-Fixes #<n>
-```
-
-```
-DEPRECATED: <what>
-<detail + upgrade path>
-Closes #<n>
-```
-
-Footer rules:
-
-- No `Co-Authored-By:` / "Generated with Claude" / tool-attribution trailers ever, unless user explicitly asks. Why -> standing user policy
-- No `Signed-off-by:` unless the repository's `CONTRIBUTING` requires DCO
-- No empty/placeholder trailers. No footer at all is fine
-- Breaking change without migration steps -> ask user before committing. Reviewers need the upgrade path
-
-## Revert
-
-`revert: ` + reverted header, then a single line: `This reverts commit <SHA>`.
-
-Reason -> append to that same line only if non-obvious. Nothing else.
+A revert is `revert: <reverted header>`, then `This reverts commit <sha>.`
 
 ## Rules
 
-- One logical change per commit. Else split
-- Never `--no-verify` / `--no-gpg-sign` unless asked. Why -> hooks catch real failures (lint, type, secret scan); skipping = shipping broken code
-- Pre-commit hook fail -> fix + re-stage + **new** commit. No amend. Why -> hook fail means the commit didn't happen; `--amend` would modify the **previous** (unrelated) commit and silently rewrite it
+- Never use `--no-verify` or `--no-gpg-sign` unless asked
+- A hook failed -> fix the cause, stage, and commit again. Never `--amend`, because the failed commit does not exist and the amend would rewrite the one before it
